@@ -2,10 +2,11 @@ import csv
 import json
 import os
 import re
+import unicodedata
 from datetime import date
 from functools import lru_cache
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from langchain_core.documents import Document
 from langchain_core.prompts import ChatPromptTemplate
@@ -13,6 +14,7 @@ from langchain_chroma import Chroma
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_upstage import ChatUpstage
 from dotenv import dotenv_values
+from pydantic import BaseModel, Field
 
 
 HERE = Path(__file__).resolve().parent
@@ -126,6 +128,266 @@ def index_movie_documents() -> int:
 
 def search_movies(question: str, k: int = 3) -> list[tuple[Document, float]]:
     return get_movie_vector_store().similarity_search_with_score(question, k=k)
+
+
+class MovieFilterCriteria(BaseModel):
+    """Only explicit movie constraints from a user's question."""
+
+    genres: list[str] = Field(default_factory=list)
+    genre_match: Literal["all", "any"] = "all"
+    original_language: str | None = None
+    release_season: Literal["봄", "여름", "가을", "겨울"] | None = None
+    release_year_min: int | None = None
+    release_year_max: int | None = None
+    release_month_min: int | None = None
+    release_month_max: int | None = None
+    runtime_min: float | None = None
+    runtime_max: float | None = None
+    vote_average_min: float | None = None
+    vote_average_max: float | None = None
+    directors: list[str] = Field(default_factory=list)
+    cast: list[str] = Field(default_factory=list)
+    person_match: Literal["all", "any"] = "all"
+
+
+class MovieNameChoice(BaseModel):
+    candidate_index: int | None
+
+
+@lru_cache(maxsize=1)
+def _filter_movie_documents() -> tuple[Document, ...]:
+    return tuple(load_movie_documents())
+
+
+def _normalize_filter_text(value: str) -> str:
+    return " ".join(unicodedata.normalize("NFC", value).casefold().split())
+
+
+def _explicit_release_season(question: str) -> str | None:
+    normalized = unicodedata.normalize("NFC", question)
+    for season in ("봄", "여름", "가을", "겨울"):
+        if re.search(rf"(?<![가-힣]){season}(?:철|에|의)?(?![가-힣])", normalized):
+            return season
+    return None
+
+
+def _person_name_pairs(role: Literal["directors", "cast"]) -> tuple[tuple[str, str], ...]:
+    original_field = f"{role}_original"
+    pairs = {
+        (name, original)
+        for document in _filter_movie_documents()
+        for name, original in zip(
+            document.metadata[role], document.metadata[original_field]
+        )
+    }
+    return tuple(sorted(pairs))
+
+
+def _parse_movie_filter_question(question: str) -> MovieFilterCriteria:
+    documents = _filter_movie_documents()
+    allowed_values = {
+        "genres": sorted({genre for document in documents for genre in document.metadata["genres"]}),
+        "original_languages": sorted({document.metadata["original_language"] for document in documents}),
+    }
+    prompt = f"""질문에서 사용자가 명시한 영화 검색 조건만 추출합니다.
+장르와 원어 코드는 아래 목록에 있는 표기를 그대로 씁니다. 인물 이름은 질문에 적힌 표기를 directors 또는 cast에 넣고, 저장 표기로 바꾸지는 않습니다.
+조건이 없으면 null 또는 빈 목록을 씁니다. '이상/초과'는 최소값, '이하/미만'은 최대값에 넣고, '부터/이후' 월은 release_month_min, '까지/이전' 월은 release_month_max에 넣습니다.
+계절이 명시되면 release_season에 봄, 여름, 가을, 겨울 중 해당 계절을 씁니다. 계절은 봄 3~5월, 여름 6~8월, 가을 9~11월, 겨울 12월·1월·2월을 뜻합니다.
+둘 이상의 장르나 인물에서 '또는'을 뜻하면 해당 match를 any, 모두 만족을 뜻하면 all로 둡니다.
+목록과 조건은 JSON 형식으로만 참고합니다.
+{json.dumps(allowed_values, ensure_ascii=False)}
+
+질문: {question}"""
+    parsed = load_chat_model().with_structured_output(MovieFilterCriteria).invoke(prompt)
+    if isinstance(parsed, MovieFilterCriteria):
+        return parsed
+    return MovieFilterCriteria.model_validate(parsed)
+
+
+def _explicit_movie_title_pairs(question: str) -> tuple[tuple[str, str], ...]:
+    normalized_question = _normalize_filter_text(question)
+    return tuple(
+        sorted(
+            {
+                (document.metadata["title"], document.metadata["original_title"])
+                for document in _filter_movie_documents()
+                if any(
+                    _normalize_filter_text(title) in normalized_question
+                    for title in (document.metadata["title"], document.metadata["original_title"])
+                    if title
+                )
+            }
+        )
+    )
+
+
+def _resolve_person_name(
+    raw_name: str,
+    role: Literal["directors", "cast"],
+    question: str,
+    title_hints: tuple[tuple[str, str], ...],
+) -> tuple[str, str] | None:
+    pairs = _person_name_pairs(role)
+    normalized = _normalize_filter_text(raw_name)
+    exact_matches = [
+        pair
+        for pair in pairs
+        if normalized in {_normalize_filter_text(pair[0]), _normalize_filter_text(pair[1])}
+    ]
+    if len(exact_matches) == 1:
+        return exact_matches[0]
+
+    candidates = pairs
+    if len(title_hints) == 1:
+        matching_documents = [
+            document
+            for document in _filter_movie_documents()
+            if (document.metadata["title"], document.metadata["original_title"]) == title_hints[0]
+        ]
+        title_candidates = {
+            pair
+            for document in matching_documents
+            for pair in zip(document.metadata[role], document.metadata[f"{role}_original"])
+        }
+        if title_candidates:
+            candidates = tuple(sorted(title_candidates))
+    if not candidates:
+        return None
+
+    candidate_prompt = json.dumps(
+        [{"index": index, "stored": pair[0], "original": pair[1]} for index, pair in enumerate(candidates)],
+        ensure_ascii=False,
+    )
+    prompt = f"""질문 속 인물 이름에 대응하는 데이터의 저장 이름 후보를 하나 고릅니다.
+후보의 index만 반환하고, 대응되는 사람이 없거나 이름만으로 구별할 수 없으면 candidate_index를 null로 반환합니다. 후보 목록에 없는 이름을 만들지 않습니다.
+질문: {question}
+질문에서 추출한 이름: {raw_name}
+역할: {"감독" if role == "directors" else "출연자"}
+후보 목록: {candidate_prompt}"""
+    selected = load_chat_model().with_structured_output(MovieNameChoice).invoke(prompt)
+    if not isinstance(selected, MovieNameChoice):
+        selected = MovieNameChoice.model_validate(selected)
+    index = selected.candidate_index
+    return candidates[index] if index is not None and 0 <= index < len(candidates) else None
+
+
+def _resolved_person_pairs(
+    names: list[str],
+    role: Literal["directors", "cast"],
+    question: str,
+    title_hints: tuple[tuple[str, str], ...],
+) -> list[tuple[str, str]]:
+    resolved = []
+    for name in names:
+        pair = _resolve_person_name(name, role, question, title_hints)
+        if pair is None:
+            return []
+        if pair not in resolved:
+            resolved.append(pair)
+    return resolved
+
+
+def build_movie_metadata_filter(question: str) -> dict[str, Any] | None:
+    """Extract and validate explicit constraints, then build a Chroma metadata where filter."""
+    criteria = _parse_movie_filter_question(question)
+    documents = _filter_movie_documents()
+    title_pairs = _explicit_movie_title_pairs(question)
+    valid_genres = {genre for document in documents for genre in document.metadata["genres"]}
+    valid_languages = {document.metadata["original_language"] for document in documents}
+    genres = list(dict.fromkeys(genre for genre in criteria.genres if genre in valid_genres))
+    conditions: list[dict[str, Any]] = []
+
+    title_conditions = [
+        condition
+        for title, original_title in title_pairs
+        for condition in ({"title": title}, {"original_title": original_title})
+    ]
+    if title_conditions:
+        conditions.append({"$or": title_conditions})
+
+    genre_conditions = [{"genres": {"$contains": genre}} for genre in genres]
+    if genre_conditions:
+        conditions.append(
+            {"$or": genre_conditions}
+            if criteria.genre_match == "any" and len(genre_conditions) > 1
+            else {"$and": genre_conditions}
+            if len(genre_conditions) > 1
+            else genre_conditions[0]
+        )
+
+    if criteria.original_language in valid_languages:
+        conditions.append({"original_language": criteria.original_language})
+
+    seasons = {
+        "봄": (3, 4, 5),
+        "여름": (6, 7, 8),
+        "가을": (9, 10, 11),
+        "겨울": (12, 1, 2),
+    }
+    season = _explicit_release_season(question) or criteria.release_season
+    if season in seasons:
+        conditions.append(
+            {"$or": [{"release_month": month} for month in seasons[season]]}
+        )
+
+    numeric_bounds = {
+        "release_year": (criteria.release_year_min, criteria.release_year_max),
+        "release_month": (criteria.release_month_min, criteria.release_month_max),
+        "runtime": (criteria.runtime_min, criteria.runtime_max),
+        "vote_average": (criteria.vote_average_min, criteria.vote_average_max),
+    }
+    for field, (minimum, maximum) in numeric_bounds.items():
+        if field == "release_month":
+            if minimum is not None and not 1 <= minimum <= 12:
+                minimum = None
+            if maximum is not None and not 1 <= maximum <= 12:
+                maximum = None
+        if minimum is not None:
+            conditions.append({field: {"$gte": minimum}})
+        if maximum is not None:
+            conditions.append({field: {"$lte": maximum}})
+
+    person_groups = []
+    for role, names in (("directors", criteria.directors), ("cast", criteria.cast)):
+        pairs = _resolved_person_pairs(names, role, question, title_pairs)
+        if names and not pairs:
+            continue
+        for local_name, original_name in pairs:
+            alternatives = []
+            for field, value in ((role, local_name), (f"{role}_original", original_name)):
+                alternative = {field: {"$contains": value}}
+                if alternative not in alternatives:
+                    alternatives.append(alternative)
+            person_groups.append(alternatives[0] if len(alternatives) == 1 else {"$or": alternatives})
+    if person_groups:
+        conditions.append(
+            {"$or": person_groups}
+            if criteria.person_match == "any" and len(person_groups) > 1
+            else {"$and": person_groups}
+            if len(person_groups) > 1
+            else person_groups[0]
+        )
+
+    if not conditions:
+        return None
+    return conditions[0] if len(conditions) == 1 else {"$and": conditions}
+
+
+def search_movies_with_metadata_filter(
+    question: str,
+    k: int = 3,
+) -> list[tuple[Document, float]]:
+    """Apply validated metadata constraints before semantic search; fall back if none match."""
+    metadata_filter = build_movie_metadata_filter(question)
+    if metadata_filter:
+        results = get_movie_vector_store().similarity_search_with_score(
+            question,
+            k=k,
+            filter=metadata_filter,
+        )
+        if results:
+            return results
+    return search_movies(question, k=k)
 
 
 @lru_cache(maxsize=1)
