@@ -11,9 +11,12 @@ from typing import Any, Literal
 from langchain_core.documents import Document
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_chroma import Chroma
+from langchain_classic.retrievers import EnsembleRetriever
+from langchain_community.retrievers import BM25Retriever
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_upstage import ChatUpstage
 from dotenv import dotenv_values
+from kiwipiepy import Kiwi
 from pydantic import BaseModel, Field
 
 
@@ -388,6 +391,65 @@ def search_movies_with_metadata_filter(
         if results:
             return results
     return search_movies(question, k=k)
+
+
+@lru_cache(maxsize=1)
+def _get_movie_kiwi() -> Kiwi:
+    return Kiwi()
+
+
+def _kiwi_movie_nouns(text: str) -> list[str]:
+    """Keep Kiwi Korean nouns and foreign-script terms for BM25."""
+    return [
+        token.form
+        for token in _get_movie_kiwi().tokenize(text)
+        if token.tag in ("NNG", "NNP", "SL", "SH", "SW")
+    ]
+
+
+def search_movies_hybrid(
+    question: str,
+    k: int = 3,
+    metadata_filter: dict[str, Any] | None = None,
+) -> list[Document]:
+    """Combine Kiwi-tokenized BM25 and Chroma semantic rankings with RRF."""
+    vector_store = get_movie_vector_store()
+    documents = load_movie_documents()
+    effective_filter = metadata_filter
+
+    if effective_filter:
+        matching = vector_store.get(where=effective_filter, include=["metadatas"])
+        matching_ids = set(matching["ids"])
+        filtered_documents = [
+            document
+            for document in documents
+            if str(document.metadata["id"]) in matching_ids
+        ]
+        if filtered_documents:
+            documents = filtered_documents
+        else:
+            # Match the existing metadata search behavior when a filter finds nothing.
+            effective_filter = None
+
+    candidate_k = max(10, k)
+    keyword_retriever = BM25Retriever.from_documents(
+        documents,
+        k=candidate_k,
+        preprocess_func=_kiwi_movie_nouns,
+    )
+    semantic_search_kwargs: dict[str, Any] = {"k": candidate_k}
+    if effective_filter:
+        semantic_search_kwargs["filter"] = effective_filter
+    semantic_retriever = vector_store.as_retriever(
+        search_kwargs=semantic_search_kwargs
+    )
+    hybrid_retriever = EnsembleRetriever(
+        retrievers=[keyword_retriever, semantic_retriever],
+        weights=[0.5, 0.5],
+        c=60,
+        id_key="id",
+    )
+    return hybrid_retriever.invoke(question)[:k]
 
 
 @lru_cache(maxsize=1)
