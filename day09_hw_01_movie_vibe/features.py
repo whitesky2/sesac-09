@@ -28,6 +28,7 @@ GOLDEN_CANDIDATES_PATH = OUTPUTS_PATH / "movie_golden_candidates.csv"
 GOLDEN_DATASET_FILE_NAME = "movie_goldens_2026"
 COLLECTION_NAME = "movies_2026"
 EMBEDDING_MODEL_NAME = "hotchpotch/bekko-embedding-v1-a25m"
+RERANK_MODEL_NAME = "dragonkue/bge-reranker-v2-m3-ko"
 ABSTENTION = "검색된 영화 정보만으로는 답변할 수 없습니다."
 
 ANSWER_PROMPT = ChatPromptTemplate.from_messages(
@@ -450,6 +451,37 @@ def search_movies_hybrid(
         id_key="id",
     )
     return hybrid_retriever.invoke(question)[:k]
+
+
+@lru_cache(maxsize=1)
+def load_movie_reranker() -> Any:
+    """Load the movie reranker once and reuse it for subsequent queries."""
+    from sentence_transformers import CrossEncoder
+
+    return CrossEncoder(RERANK_MODEL_NAME, max_length=512, device="cpu")
+
+
+def rerank_movie_documents(
+    question: str,
+    candidate_documents: list[Document],
+    k: int = 3,
+) -> list[tuple[Document, float]]:
+    """Rerank candidate movie documents and return the top k with model scores."""
+    if not candidate_documents or k <= 0:
+        return []
+
+    pairs = [(question, document.page_content) for document in candidate_documents]
+    scores = load_movie_reranker().predict(
+        pairs,
+        batch_size=4,
+        show_progress_bar=False,
+    )
+    ranked = sorted(
+        zip(candidate_documents, scores),
+        key=lambda item: float(item[1]),
+        reverse=True,
+    )
+    return [(document, float(score)) for document, score in ranked[:k]]
 
 
 @lru_cache(maxsize=1)
