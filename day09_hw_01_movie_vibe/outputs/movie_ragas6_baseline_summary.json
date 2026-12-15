@@ -1,0 +1,98 @@
+{
+  "golden_count": 37,
+  "evaluated_in_scope_count": 35,
+  "out_of_scope_count": 2,
+  "out_of_scope_abstention_correct_count": 2,
+  "k": 3,
+  "judge_model": "solar-pro-4 (solar-mini-4-5 JSON fallback)",
+  "metric_averages": {
+    "faithfulness": 0.9047619047619048,
+    "answer_relevancy": 0.9423809523809524,
+    "answer_correctness": 0.9285714285714286,
+    "contextual_precision": 0.9952380952380953,
+    "contextual_recall": 0.9714285714285714,
+    "contextual_relevancy": 0.24405659722344464
+  },
+  "question_type_averages": {
+    "기본 정보·제목": {
+      "count": 5,
+      "metrics": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9,
+        "answer_correctness": 1.0,
+        "contextual_precision": 1.0,
+        "contextual_recall": 1.0,
+        "contextual_relevancy": 0.12031501831501831
+      }
+    },
+    "줄거리": {
+      "count": 5,
+      "metrics": {
+        "faithfulness": 0.9,
+        "answer_relevancy": 0.95,
+        "answer_correctness": 0.8800000000000001,
+        "contextual_precision": 1.0,
+        "contextual_recall": 1.0,
+        "contextual_relevancy": 0.1578238607270865
+      }
+    },
+    "감독·출연": {
+      "count": 5,
+      "metrics": {
+        "faithfulness": 0.8,
+        "answer_relevancy": 1.0,
+        "answer_correctness": 0.9,
+        "contextual_precision": 1.0,
+        "contextual_recall": 1.0,
+        "contextual_relevancy": 0.1805
+      }
+    },
+    "장르·원어": {
+      "count": 5,
+      "metrics": {
+        "faithfulness": 0.9,
+        "answer_relevancy": 0.7866666666666666,
+        "answer_correctness": 0.9800000000000001,
+        "contextual_precision": 1.0,
+        "contextual_recall": 1.0,
+        "contextual_relevancy": 0.33162698412698416
+      }
+    },
+    "개봉일·상영 시간": {
+      "count": 5,
+      "metrics": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "answer_correctness": 1.0,
+        "contextual_precision": 1.0,
+        "contextual_recall": 1.0,
+        "contextual_relevancy": 0.14404797816562523
+      }
+    },
+    "평점": {
+      "count": 5,
+      "metrics": {
+        "faithfulness": 0.8,
+        "answer_relevancy": 1.0,
+        "answer_correctness": 1.0,
+        "contextual_precision": 1.0,
+        "contextual_recall": 1.0,
+        "contextual_relevancy": 0.2482490058960647
+      }
+    },
+    "영화 비교·여러 정보": {
+      "count": 5,
+      "metrics": {
+        "faithfulness": 0.9333333333333333,
+        "answer_relevancy": 0.96,
+        "answer_correctness": 0.74,
+        "contextual_precision": 0.9666666666666666,
+        "contextual_recall": 0.8,
+        "contextual_relevancy": 0.5258333333333334
+      }
+    }
+  },
+  "details_path": "/Users/yunsiwan/code/sesac/sesac-step2-practice/내작업/day09_검색평가_근거검증/day09_hw_01_movie_vibe/outputs/movie_ragas6_baseline_details.csv",
+  "manually_reviewed_question_count": 3,
+  "manual_review_note": "원문과 자동 verdict를 대조해 확인된 오류를 수동 교정함. 세 문항의 상세 사유와 원점수는 문항별 CSV에 기록함."
+}

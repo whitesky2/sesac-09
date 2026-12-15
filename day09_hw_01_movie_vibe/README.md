@@ -111,14 +111,14 @@ Codex 의 추천이나 계획에 모르는 말, 근거가 없는 선택, 과제 
 
 **목표:** 4단계 골든셋에 3단계 RAG 함수로 답하게 하고, RAGAS 6지표(Faithfulness, Answer Relevancy, Answer Correctness, Context Precision, Context Recall, Context Relevancy)를 DeepEval 로 재서 `outputs/` 에 저장합니다. 이 점수가 뒤 단계에서 검색을 고칠 때 견줄 베이스라인입니다. 9단계 설정 비교와 같은 방식으로 견줄 수 있게 같은 6지표를 Jev 로도 재서 저장합니다.
 
-- [ ] Codex 요청(지표): "골든셋으로 RAG 의 RAGAS 6지표를 DeepEval 로 재려고 해. 무엇이 필요한지 공식 문서 근거와 함께 추천해 줘"
-- [ ] 05절에 기술적 의사결정 적기
-- [ ] Codex 요청(구현 계획): "골든셋에 RAG 함수로 답하게 하고 6지표를 재서 문항별 점수와 판정 이유, 평균을 outputs 에 저장하는 함수의 구현 계획을 보여 줘"
-- [ ] 계획을 읽고 모르는 부분은 되물은 뒤 승인하고 구현
-- [ ] Codex 요청(결과 확인): "지표별 평균과 질문 유형별 평균, 점수가 가장 낮은 문항 3개의 질문, 답, 검색된 영화, 판정 이유를 보여 줘. 검색 지표와 생성 지표 가운데 어느 쪽이, 어느 유형이 낮은지도 알려 줘"
-- [ ] 점수와 판정 이유가 어긋나 보이면 그 문항의 판정 목록을 직접 보기
-- [ ] Codex 요청(Jev 베이스라인): "베이스라인도 9단계와 비교할 수 있게 Jev 로 같은 6지표를 재 줘"
-- [ ] commit
+- [v] Codex 요청(지표): "골든셋으로 RAG 의 RAGAS 6지표를 DeepEval 로 재려고 해. 무엇이 필요한지 공식 문서 근거와 함께 추천해 줘"
+- [v] 05절에 기술적 의사결정 적기
+- [v] Codex 요청(구현 계획): "골든셋에 RAG 함수로 답하게 하고 6지표를 재서 문항별 점수와 판정 이유, 평균을 outputs 에 저장하는 함수의 구현 계획을 보여 줘"
+- [v] 계획을 읽고 모르는 부분은 되물은 뒤 승인하고 구현
+- [v] Codex 요청(결과 확인): "지표별 평균과 질문 유형별 평균, 점수가 가장 낮은 문항 3개의 질문, 답, 검색된 영화, 판정 이유를 보여 줘. 검색 지표와 생성 지표 가운데 어느 쪽이, 어느 유형이 낮은지도 알려 줘"
+- [v] 점수와 판정 이유가 어긋나 보이면 그 문항의 판정 목록을 직접 보기
+- [v] Codex 요청(Jev 베이스라인): "베이스라인도 9단계와 비교할 수 있게 Jev 로 같은 6지표를 재 줘"
+- [v] commit
 
 ### 6단계 메타데이터 필터링
 
@@ -294,9 +294,21 @@ Supabase(PostgreSQL)와 일반 벡터 DB(Chroma)는 하이브리드 검색 방�
 
 ### 5단계 베이스라인 6지표
 - 에이전트 추천과 근거:
-    - 
-- 내 의견:
-- 최종 결정과 이유:
+    - 6개 지표와 필요한 값
+        - Faithfulness: 답변이 실제 검색 글에 근거하는가?
+            - 추가로 필요한 값: retrieval_context
+        - Answer Relevancy: 답변이 질문에 맞는가?
+            - 추가로 필요한 값: 없음
+        - Answer Correctness: 답변이 골든 셋과 맞는가?
+            - 추가로 필요한 값: expected_output
+        - Contextual Precision: 관련 글이 검색 순위에서 앞에 있는가? 
+            - 추가로 필요한 값: expected_output, retrieval_context
+        - Contextual Recall: 검색 글이 정답에 필요한 내용을 포함하는가?
+            - 추가로 필요한 값: expected_output, retrieval_context
+        - Contextual Relevancy: 검색 글이 질문과 관련 있는가?
+            - 추가로 필요한 값: retrieval_context
+- 내 의견: 왜 Answer Relevancy에 추가적으로 값이 필요하지 않은지 문의. input, acture_output 이외에 다른 값이 필요없다는 답변
+- 최종 결정과 이유: 에이전트가 답변한 내용대로 수용하여 결정.
 
 ### 6단계 메타데이터 필터링
 - 에이전트 추천과 근거:
