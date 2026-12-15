@@ -1,0 +1,5 @@
+# Chroma 가 저장하는 벡터 DB 폴더. 내 컴퓨터에서 다시 만들 수 있어 올리지 않습니다
+chroma_db/
+# DeepEval 이 평가할 때 만드는 기록 폴더
+.deepeval/
+__pycache__/
