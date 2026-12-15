@@ -1,12 +1,18 @@
 import json
 from datetime import date
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
 from langchain_core.documents import Document
+from langchain_chroma import Chroma
+from langchain_huggingface import HuggingFaceEmbeddings
 
 
 DATA_PATH = Path(__file__).resolve().parent / "data" / "movies_2026.jsonl"
+CHROMA_PATH = Path(__file__).resolve().parent / "chroma_db"
+COLLECTION_NAME = "movies_2026"
+EMBEDDING_MODEL_NAME = "hotchpotch/bekko-embedding-v1-a25m"
 
 
 def _display_list(values: list[str]) -> str:
@@ -66,22 +72,38 @@ def load_movie_documents() -> list[Document]:
     return documents
 
 
-if __name__ == "__main__":
-    documents = load_movie_documents()
-    with DATA_PATH.open(encoding="utf-8") as movie_file:
-        movie_count = sum(1 for line in movie_file if line.strip())
-    print(f"영화 수: {movie_count}편, Document 수: {len(documents)}개")
-
-    english_name_document = next(
-        document
-        for document in documents
-        if any(
-            not any("\uac00" <= character <= "\ud7a3" for character in name)
-            and any(character.isascii() and character.isalpha() for character in name)
-            for field in ("directors", "cast")
-            for name in document.metadata[field]
-        )
+@lru_cache(maxsize=1)
+def get_movie_vector_store() -> Chroma:
+    embeddings = HuggingFaceEmbeddings(
+        model_name=EMBEDDING_MODEL_NAME,
+        model_kwargs={"device": "cpu"},
+        encode_kwargs={"normalize_embeddings": True},
     )
-    print("영어 표기가 포함된 영화 Document:")
-    print(english_name_document.page_content)
-    print(json.dumps(english_name_document.metadata, ensure_ascii=False, indent=2))
+    return Chroma(
+        collection_name=COLLECTION_NAME,
+        embedding_function=embeddings,
+        persist_directory=str(CHROMA_PATH),
+    )
+
+
+def index_movie_documents() -> int:
+    documents = load_movie_documents()
+    ids = [str(document.metadata["id"]) for document in documents]
+    get_movie_vector_store().add_documents(documents=documents, ids=ids)
+    return len(documents)
+
+
+def search_movies(question: str, k: int = 3) -> list[tuple[Document, float]]:
+    return get_movie_vector_store().similarity_search_with_score(question, k=k)
+
+
+if __name__ == "__main__":
+    document_count = index_movie_documents()
+    index_movie_documents()
+    stored_movie_count = len(get_movie_vector_store().get()["ids"])
+    print(f"Document 수: {document_count}개, Chroma 영화 수(두 번 적재 후): {stored_movie_count}개")
+
+    question = "닥터 둠의 위협에 맞서 히어로들이 다시 뭉치는 영화는?"
+    print(f"질문: {question}")
+    for rank, (document, distance) in enumerate(search_movies(question, k=3), start=1):
+        print(f"{rank}. {document.metadata['title']} (distance: {distance:.4f}, 낮을수록 가까움)")
