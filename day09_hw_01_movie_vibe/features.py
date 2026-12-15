@@ -484,6 +484,60 @@ def rerank_movie_documents(
     return [(document, float(score)) for document, score in ranked[:k]]
 
 
+MovieSearchStrategy = Literal["semantic", "hybrid", "rerank", "hybrid_rerank"]
+SELECTED_MOVIE_SEARCH_STRATEGY: MovieSearchStrategy = "hybrid_rerank"
+_FILTER_NOT_BUILT = object()
+
+
+def search_movies_by_strategy(
+    question: str,
+    strategy: MovieSearchStrategy,
+    k: int = 3,
+    candidate_k: int = 10,
+    metadata_filter: dict[str, Any] | None | object = _FILTER_NOT_BUILT,
+) -> list[tuple[Document, float | None]]:
+    """Apply one shared movie metadata filter and run a selected retrieval strategy."""
+    if metadata_filter is _FILTER_NOT_BUILT:
+        metadata_filter = build_movie_metadata_filter(question)
+
+    rerank = strategy in ("rerank", "hybrid_rerank")
+    candidate_count = candidate_k if rerank else k
+
+    if strategy in ("semantic", "rerank"):
+        if metadata_filter:
+            candidates = get_movie_vector_store().similarity_search_with_score(
+                question,
+                k=candidate_count,
+                filter=metadata_filter,
+            )
+        else:
+            candidates = []
+        if not candidates:
+            candidates = search_movies(question, k=candidate_count)
+        if not rerank:
+            return [(document, float(score)) for document, score in candidates[:k]]
+        return [
+            (document, score)
+            for document, score in rerank_movie_documents(
+                question,
+                [document for document, _score in candidates],
+                k=k,
+            )
+        ]
+
+    if strategy not in ("hybrid", "hybrid_rerank"):
+        raise ValueError(f"Unknown movie search strategy: {strategy}")
+
+    candidates = search_movies_hybrid(
+        question,
+        k=candidate_count,
+        metadata_filter=metadata_filter if isinstance(metadata_filter, dict) else None,
+    )
+    if rerank:
+        return rerank_movie_documents(question, candidates, k=k)
+    return [(document, None) for document in candidates[:k]]
+
+
 @lru_cache(maxsize=1)
 def load_chat_model() -> ChatUpstage:
     for folder in (HERE.parents[2], HERE.parents[1], HERE.parent, HERE):
@@ -497,7 +551,7 @@ def load_chat_model() -> ChatUpstage:
 
 def answer_with_evidence(
     question: str,
-    search_results: list[tuple[Document, float]],
+    search_results: list[tuple[Document, float | None]],
 ) -> str:
     if not search_results:
         return ABSTENTION
@@ -519,6 +573,38 @@ def answer_movie_question(
     search_results = search_movies(question, k=k)
     answer = answer_with_evidence(question, search_results)
     return answer, search_results
+
+
+def answer_movie_question_with_strategy(
+    question: str,
+    strategy: MovieSearchStrategy,
+    k: int = 3,
+    candidate_k: int = 10,
+    metadata_filter: dict[str, Any] | None | object = _FILTER_NOT_BUILT,
+) -> tuple[str, list[tuple[Document, float | None]]]:
+    search_results = search_movies_by_strategy(
+        question,
+        strategy=strategy,
+        k=k,
+        candidate_k=candidate_k,
+        metadata_filter=metadata_filter,
+    )
+    answer = answer_with_evidence(question, search_results)
+    return answer, search_results
+
+
+def answer_movie_question_selected(
+    question: str,
+    k: int = 3,
+    candidate_k: int = 10,
+) -> tuple[str, list[tuple[Document, float | None]]]:
+    """Answer with evidence using the selected hybrid-plus-reranking strategy."""
+    return answer_movie_question_with_strategy(
+        question,
+        strategy=SELECTED_MOVIE_SEARCH_STRATEGY,
+        k=k,
+        candidate_k=candidate_k,
+    )
 
 
 def _spread_items(items: list[Document], count: int) -> list[Document]:

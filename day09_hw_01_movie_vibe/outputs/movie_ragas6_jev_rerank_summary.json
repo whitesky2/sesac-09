@@ -1,0 +1,99 @@
+{
+  "strategy": "rerank",
+  "golden_count": 37,
+  "evaluated_in_scope_count": 35,
+  "out_of_scope_count": 2,
+  "out_of_scope_exact_abstention_count": 2,
+  "k": 3,
+  "candidate_k": 10,
+  "evaluation_mode": "DeepEval system_one (Jev)",
+  "correctness_metric": "JevEval",
+  "metric_averages": {
+    "Faithfulness": 0.9262619047619048,
+    "Answer Relevancy": 0.9038095238095238,
+    "Answer Correctness": 0.8917142857142858,
+    "Context Precision": 0.8950714285714286,
+    "Context Recall": 0.9747380952380953,
+    "Context Relevancy": 0.26930952380952383
+  },
+  "question_type_averages": {
+    "기본 정보·제목": {
+      "count": 5,
+      "metrics": {
+        "Faithfulness": 0.9083333333333334,
+        "Answer Relevancy": 0.8844999999999998,
+        "Answer Correctness": 0.914,
+        "Context Precision": 0.93,
+        "Context Recall": 0.985,
+        "Context Relevancy": 0.2808333333333334
+      }
+    },
+    "줄거리": {
+      "count": 5,
+      "metrics": {
+        "Faithfulness": 0.8868333333333333,
+        "Answer Relevancy": 0.9033333333333333,
+        "Answer Correctness": 0.754,
+        "Context Precision": 0.9400000000000001,
+        "Context Recall": 0.9681666666666666,
+        "Context Relevancy": 0.16283333333333333
+      }
+    },
+    "감독·출연": {
+      "count": 5,
+      "metrics": {
+        "Faithfulness": 0.9143333333333334,
+        "Answer Relevancy": 0.8683333333333334,
+        "Answer Correctness": 0.9339999999999999,
+        "Context Precision": 0.8140000000000001,
+        "Context Recall": 0.9833333333333332,
+        "Context Relevancy": 0.33499999999999996
+      }
+    },
+    "장르·원어": {
+      "count": 5,
+      "metrics": {
+        "Faithfulness": 0.9349999999999999,
+        "Answer Relevancy": 0.8846666666666667,
+        "Answer Correctness": 0.93,
+        "Context Precision": 0.8858333333333333,
+        "Context Recall": 0.9811666666666667,
+        "Context Relevancy": 0.22066666666666665
+      }
+    },
+    "개봉일·상영 시간": {
+      "count": 5,
+      "metrics": {
+        "Faithfulness": 0.9526666666666668,
+        "Answer Relevancy": 0.9171666666666667,
+        "Answer Correctness": 0.9259999999999999,
+        "Context Precision": 0.8963333333333333,
+        "Context Recall": 0.9868333333333335,
+        "Context Relevancy": 0.19566666666666666
+      }
+    },
+    "평점": {
+      "count": 5,
+      "metrics": {
+        "Faithfulness": 0.9331666666666667,
+        "Answer Relevancy": 0.944,
+        "Answer Correctness": 0.916,
+        "Context Precision": 0.9088333333333333,
+        "Context Recall": 0.9826666666666666,
+        "Context Relevancy": 0.20099999999999998
+      }
+    },
+    "영화 비교·여러 정보": {
+      "count": 5,
+      "metrics": {
+        "Faithfulness": 0.9535,
+        "Answer Relevancy": 0.9246666666666666,
+        "Answer Correctness": 0.868,
+        "Context Precision": 0.8905,
+        "Context Recall": 0.9359999999999999,
+        "Context Relevancy": 0.48916666666666664
+      }
+    }
+  },
+  "details_path": "/Users/yunsiwan/code/sesac/sesac-step2-practice/내작업/day09_검색평가_근거검증/day09_hw_01_movie_vibe/outputs/movie_ragas6_jev_rerank_details.csv"
+}

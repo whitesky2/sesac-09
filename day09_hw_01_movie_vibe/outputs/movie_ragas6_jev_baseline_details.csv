@@ -1,0 +1,981 @@
+﻿question_type,question_type_label,input,expected_output,actual_output,evidence_movie_ids,evidence_movie_titles,retrieved_movie_ids,retrieved_movie_titles,metric,score,passed,reason
+basic_info_title,기본 정보·제목,하우 투 메이크 어 킬링의 원제는 뭐야?,How to Make a Killing,하우 투 메이크 어 킬링의 원제는 How to Make a Killing입니다[1].,[467905],"[""하우 투 메이크 어 킬링""]","[467905, 1058424, 1301421]","[""하우 투 메이크 어 킬링"", ""호프"", ""양탐정 릴리""]",Answer Correctness,0.91,True,"Decided by jev (TypeSafe AI), minimum confidence 0.82.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.91, confidence=0.82)
+Score: 0.91 (weighted mean of 1 applicable question)."
+basic_info_title,기본 정보·제목,하우 투 메이크 어 킬링의 원제는 뭐야?,How to Make a Killing,하우 투 메이크 어 킬링의 원제는 How to Make a Killing입니다[1].,[467905],"[""하우 투 메이크 어 킬링""]","[467905, 1058424, 1301421]","[""하우 투 메이크 어 킬링"", ""호프"", ""양탐정 릴리""]",Answer Relevancy,0.8875,True,"Decided by jev (TypeSafe AI), minimum confidence 0.66.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> likely holds (P(yes)=0.83, confidence=0.66, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.92 of 1.00, confidence=0.76)
+Score: 0.89 (weighted mean of 3 applicable questions)."
+basic_info_title,기본 정보·제목,하우 투 메이크 어 킬링의 원제는 뭐야?,How to Make a Killing,하우 투 메이크 어 킬링의 원제는 How to Make a Killing입니다[1].,[467905],"[""하우 투 메이크 어 킬링""]","[467905, 1058424, 1301421]","[""하우 투 메이크 어 킬링"", ""호프"", ""양탐정 릴리""]",Context Precision,0.9208333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.74.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.87, confidence=0.74, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.95 of 1.00, confidence=0.87)
+Score: 0.92 (weighted mean of 3 applicable questions)."
+basic_info_title,기본 정보·제목,하우 투 메이크 어 킬링의 원제는 뭐야?,How to Make a Killing,하우 투 메이크 어 킬링의 원제는 How to Make a Killing입니다[1].,[467905],"[""하우 투 메이크 어 킬링""]","[467905, 1058424, 1301421]","[""하우 투 메이크 어 킬링"", ""호프"", ""양탐정 릴리""]",Context Recall,0.9841666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=1.00)
+Score: 0.98 (weighted mean of 3 applicable questions)."
+basic_info_title,기본 정보·제목,하우 투 메이크 어 킬링의 원제는 뭐야?,How to Make a Killing,하우 투 메이크 어 킬링의 원제는 How to Make a Killing입니다[1].,[467905],"[""하우 투 메이크 어 킬링""]","[467905, 1058424, 1301421]","[""하우 투 메이크 어 킬링"", ""호프"", ""양탐정 릴리""]",Context Relevancy,0.2025,False,"Decided by jev (TypeSafe AI), minimum confidence 0.60.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> clearly fails (P(yes)=0.12, confidence=0.76, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> likely fails (P(yes)=0.20, confidence=0.60)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.37 of 1.00, confidence=0.89)
+Score: 0.20 (weighted mean of 3 applicable questions)."
+basic_info_title,기본 정보·제목,하우 투 메이크 어 킬링의 원제는 뭐야?,How to Make a Killing,하우 투 메이크 어 킬링의 원제는 How to Make a Killing입니다[1].,[467905],"[""하우 투 메이크 어 킬링""]","[467905, 1058424, 1301421]","[""하우 투 메이크 어 킬링"", ""호프"", ""양탐정 릴리""]",Faithfulness,0.9208333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.76.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.88, confidence=0.76, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.95 of 1.00, confidence=0.86)
+Score: 0.92 (weighted mean of 3 applicable questions)."
+basic_info_title,기본 정보·제목,오크 스트리트의 마지막 날의 원제는 뭐야?,The End of Oak Street,‘오크 스트리트의 마지막 날’의 원제는 The End of Oak Street입니다. [1],[1101383],"[""오크 스트리트의 마지막 날""]","[1101383, 1058424, 980431]","[""오크 스트리트의 마지막 날"", ""호프"", ""아바타 아앙: 라스트 에어벤더""]",Answer Correctness,0.94,True,"Decided by jev (TypeSafe AI), minimum confidence 0.88.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.94, confidence=0.88)
+Score: 0.94 (weighted mean of 1 applicable question)."
+basic_info_title,기본 정보·제목,오크 스트리트의 마지막 날의 원제는 뭐야?,The End of Oak Street,‘오크 스트리트의 마지막 날’의 원제는 The End of Oak Street입니다. [1],[1101383],"[""오크 스트리트의 마지막 날""]","[1101383, 1058424, 980431]","[""오크 스트리트의 마지막 날"", ""호프"", ""아바타 아앙: 라스트 에어벤더""]",Answer Relevancy,0.8866666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.68.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> likely holds (P(yes)=0.84, confidence=0.68, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.90 of 1.00, confidence=0.68)
+Score: 0.89 (weighted mean of 3 applicable questions)."
+basic_info_title,기본 정보·제목,오크 스트리트의 마지막 날의 원제는 뭐야?,The End of Oak Street,‘오크 스트리트의 마지막 날’의 원제는 The End of Oak Street입니다. [1],[1101383],"[""오크 스트리트의 마지막 날""]","[1101383, 1058424, 980431]","[""오크 스트리트의 마지막 날"", ""호프"", ""아바타 아앙: 라스트 에어벤더""]",Context Precision,0.9308333333333334,True,"Decided by jev (TypeSafe AI), minimum confidence 0.78.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.89, confidence=0.78, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.96 of 1.00, confidence=0.89)
+Score: 0.93 (weighted mean of 3 applicable questions)."
+basic_info_title,기본 정보·제목,오크 스트리트의 마지막 날의 원제는 뭐야?,The End of Oak Street,‘오크 스트리트의 마지막 날’의 원제는 The End of Oak Street입니다. [1],[1101383],"[""오크 스트리트의 마지막 날""]","[1101383, 1058424, 980431]","[""오크 스트리트의 마지막 날"", ""호프"", ""아바타 아앙: 라스트 에어벤더""]",Context Recall,0.9841666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=1.00)
+Score: 0.98 (weighted mean of 3 applicable questions)."
+basic_info_title,기본 정보·제목,오크 스트리트의 마지막 날의 원제는 뭐야?,The End of Oak Street,‘오크 스트리트의 마지막 날’의 원제는 The End of Oak Street입니다. [1],[1101383],"[""오크 스트리트의 마지막 날""]","[1101383, 1058424, 980431]","[""오크 스트리트의 마지막 날"", ""호프"", ""아바타 아앙: 라스트 에어벤더""]",Context Relevancy,0.21833333333333332,False,"Decided by jev (TypeSafe AI), minimum confidence 0.62.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> likely fails (P(yes)=0.15, confidence=0.70, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> likely fails (P(yes)=0.19, confidence=0.62)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.38 of 1.00, confidence=0.84)
+Score: 0.22 (weighted mean of 3 applicable questions)."
+basic_info_title,기본 정보·제목,오크 스트리트의 마지막 날의 원제는 뭐야?,The End of Oak Street,‘오크 스트리트의 마지막 날’의 원제는 The End of Oak Street입니다. [1],[1101383],"[""오크 스트리트의 마지막 날""]","[1101383, 1058424, 980431]","[""오크 스트리트의 마지막 날"", ""호프"", ""아바타 아앙: 라스트 에어벤더""]",Faithfulness,0.9283333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.79.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.91, confidence=0.82, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.96, confidence=0.92)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.93 of 1.00, confidence=0.79)
+Score: 0.93 (weighted mean of 3 applicable questions)."
+basic_info_title,기본 정보·제목,퓨리어스의 원제는 뭐야?,火遮眼,퓨리어스의 원제는 火遮眼입니다[1].,[1280738],"[""퓨리어스""]","[1280738, 1401459, 1058424]","[""퓨리어스"", ""피오르"", ""호프""]",Answer Correctness,0.9,True,"Decided by jev (TypeSafe AI), minimum confidence 0.80.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.90, confidence=0.80)
+Score: 0.90 (weighted mean of 1 applicable question)."
+basic_info_title,기본 정보·제목,퓨리어스의 원제는 뭐야?,火遮眼,퓨리어스의 원제는 火遮眼입니다[1].,[1280738],"[""퓨리어스""]","[1280738, 1401459, 1058424]","[""퓨리어스"", ""피오르"", ""호프""]",Answer Relevancy,0.9183333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.76.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> clearly holds (P(yes)=0.88, confidence=0.76, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.93 of 1.00, confidence=0.80)
+Score: 0.92 (weighted mean of 3 applicable questions)."
+basic_info_title,기본 정보·제목,퓨리어스의 원제는 뭐야?,火遮眼,퓨리어스의 원제는 火遮眼입니다[1].,[1280738],"[""퓨리어스""]","[1280738, 1401459, 1058424]","[""퓨리어스"", ""피오르"", ""호프""]",Context Precision,0.9425,True,"Decided by jev (TypeSafe AI), minimum confidence 0.82.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.91, confidence=0.82, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.96 of 1.00, confidence=0.89)
+Score: 0.94 (weighted mean of 3 applicable questions)."
+basic_info_title,기본 정보·제목,퓨리어스의 원제는 뭐야?,火遮眼,퓨리어스의 원제는 火遮眼입니다[1].,[1280738],"[""퓨리어스""]","[1280738, 1401459, 1058424]","[""퓨리어스"", ""피오르"", ""호프""]",Context Recall,0.9791666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.94.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.97, confidence=0.94, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=1.00)
+Score: 0.98 (weighted mean of 3 applicable questions)."
+basic_info_title,기본 정보·제목,퓨리어스의 원제는 뭐야?,火遮眼,퓨리어스의 원제는 火遮眼입니다[1].,[1280738],"[""퓨리어스""]","[1280738, 1401459, 1058424]","[""퓨리어스"", ""피오르"", ""호프""]",Context Relevancy,0.21500000000000002,False,"Decided by jev (TypeSafe AI), minimum confidence 0.54.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> clearly fails (P(yes)=0.13, confidence=0.74, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> likely fails (P(yes)=0.23, confidence=0.54)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.37 of 1.00, confidence=0.89)
+Score: 0.22 (weighted mean of 3 applicable questions)."
+basic_info_title,기본 정보·제목,퓨리어스의 원제는 뭐야?,火遮眼,퓨리어스의 원제는 火遮眼입니다[1].,[1280738],"[""퓨리어스""]","[1280738, 1401459, 1058424]","[""퓨리어스"", ""피오르"", ""호프""]",Faithfulness,0.8475,True,"Decided by jev (TypeSafe AI), minimum confidence 0.60.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> likely holds (P(yes)=0.80, confidence=0.60, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.91, confidence=0.82)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.88 of 1.00, confidence=0.65)
+Score: 0.85 (weighted mean of 3 applicable questions)."
+basic_info_title,기본 정보·제목,고질라 마이너스 제로의 원제는 뭐야?,ゴジラ-0.0,고질라 마이너스 제로의 원제는 ‘고질라-0.0’입니다. [1],[1381071],"[""고질라 마이너스 제로""]","[1381071, 1408207, 858035]","[""고질라 마이너스 제로"", ""제로 A.D.: 새로운 시대"", ""클라라와 태양""]",Answer Correctness,0.81,True,"Decided by jev (TypeSafe AI), minimum confidence 0.62.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> likely holds (P(yes)=0.81, confidence=0.62)
+Score: 0.81 (weighted mean of 1 applicable question)."
+basic_info_title,기본 정보·제목,고질라 마이너스 제로의 원제는 뭐야?,ゴジラ-0.0,고질라 마이너스 제로의 원제는 ‘고질라-0.0’입니다. [1],[1381071],"[""고질라 마이너스 제로""]","[1381071, 1408207, 858035]","[""고질라 마이너스 제로"", ""제로 A.D.: 새로운 시대"", ""클라라와 태양""]",Answer Relevancy,0.8308333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.50.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> likely holds (P(yes)=0.75, confidence=0.50, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.96, confidence=0.92)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.86 of 1.00, confidence=0.59)
+Score: 0.83 (weighted mean of 3 applicable questions)."
+basic_info_title,기본 정보·제목,고질라 마이너스 제로의 원제는 뭐야?,ゴジラ-0.0,고질라 마이너스 제로의 원제는 ‘고질라-0.0’입니다. [1],[1381071],"[""고질라 마이너스 제로""]","[1381071, 1408207, 858035]","[""고질라 마이너스 제로"", ""제로 A.D.: 새로운 시대"", ""클라라와 태양""]",Context Precision,0.9291666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.78.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.89, confidence=0.78, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.95 of 1.00, confidence=0.84)
+Score: 0.93 (weighted mean of 3 applicable questions)."
+basic_info_title,기본 정보·제목,고질라 마이너스 제로의 원제는 뭐야?,ゴジラ-0.0,고질라 마이너스 제로의 원제는 ‘고질라-0.0’입니다. [1],[1381071],"[""고질라 마이너스 제로""]","[1381071, 1408207, 858035]","[""고질라 마이너스 제로"", ""제로 A.D.: 새로운 시대"", ""클라라와 태양""]",Context Recall,0.9841666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=1.00)
+Score: 0.98 (weighted mean of 3 applicable questions)."
+basic_info_title,기본 정보·제목,고질라 마이너스 제로의 원제는 뭐야?,ゴジラ-0.0,고질라 마이너스 제로의 원제는 ‘고질라-0.0’입니다. [1],[1381071],"[""고질라 마이너스 제로""]","[1381071, 1408207, 858035]","[""고질라 마이너스 제로"", ""제로 A.D.: 새로운 시대"", ""클라라와 태양""]",Context Relevancy,0.18000000000000002,False,"Decided by jev (TypeSafe AI), minimum confidence 0.70.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> clearly fails (P(yes)=0.10, confidence=0.80, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> likely fails (P(yes)=0.15, confidence=0.70)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.37 of 1.00, confidence=0.89)
+Score: 0.18 (weighted mean of 3 applicable questions)."
+basic_info_title,기본 정보·제목,고질라 마이너스 제로의 원제는 뭐야?,ゴジラ-0.0,고질라 마이너스 제로의 원제는 ‘고질라-0.0’입니다. [1],[1381071],"[""고질라 마이너스 제로""]","[1381071, 1408207, 858035]","[""고질라 마이너스 제로"", ""제로 A.D.: 새로운 시대"", ""클라라와 태양""]",Faithfulness,0.7908333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.50.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> likely holds (P(yes)=0.75, confidence=0.50, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> likely holds (P(yes)=0.80, confidence=0.60)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.86 of 1.00, confidence=0.61)
+Score: 0.79 (weighted mean of 3 applicable questions)."
+basic_info_title,기본 정보·제목,브리더의 원제는 뭐야?,Breeder,브리더의 원제는 Breeder입니다[1].,[1496696],"[""브리더""]","[1496696, 467905, 1551025]","[""브리더"", ""하우 투 메이크 어 킬링"", ""스타의 보디가드""]",Answer Correctness,0.9,True,"Decided by jev (TypeSafe AI), minimum confidence 0.80.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.90, confidence=0.80)
+Score: 0.90 (weighted mean of 1 applicable question)."
+basic_info_title,기본 정보·제목,브리더의 원제는 뭐야?,Breeder,브리더의 원제는 Breeder입니다[1].,[1496696],"[""브리더""]","[1496696, 467905, 1551025]","[""브리더"", ""하우 투 메이크 어 킬링"", ""스타의 보디가드""]",Answer Relevancy,0.8966666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.70.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> clearly holds (P(yes)=0.85, confidence=0.70, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.92 of 1.00, confidence=0.75)
+Score: 0.90 (weighted mean of 3 applicable questions)."
+basic_info_title,기본 정보·제목,브리더의 원제는 뭐야?,Breeder,브리더의 원제는 Breeder입니다[1].,[1496696],"[""브리더""]","[1496696, 467905, 1551025]","[""브리더"", ""하우 투 메이크 어 킬링"", ""스타의 보디가드""]",Context Precision,0.9316666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.78.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.89, confidence=0.78, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.96 of 1.00, confidence=0.87)
+Score: 0.93 (weighted mean of 3 applicable questions)."
+basic_info_title,기본 정보·제목,브리더의 원제는 뭐야?,Breeder,브리더의 원제는 Breeder입니다[1].,[1496696],"[""브리더""]","[1496696, 467905, 1551025]","[""브리더"", ""하우 투 메이크 어 킬링"", ""스타의 보디가드""]",Context Recall,0.9841666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=1.00)
+Score: 0.98 (weighted mean of 3 applicable questions)."
+basic_info_title,기본 정보·제목,브리더의 원제는 뭐야?,Breeder,브리더의 원제는 Breeder입니다[1].,[1496696],"[""브리더""]","[1496696, 467905, 1551025]","[""브리더"", ""하우 투 메이크 어 킬링"", ""스타의 보디가드""]",Context Relevancy,0.22166666666666668,False,"Decided by jev (TypeSafe AI), minimum confidence 0.56.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> likely fails (P(yes)=0.15, confidence=0.70, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> likely fails (P(yes)=0.22, confidence=0.56)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.37 of 1.00, confidence=0.89)
+Score: 0.22 (weighted mean of 3 applicable questions)."
+basic_info_title,기본 정보·제목,브리더의 원제는 뭐야?,Breeder,브리더의 원제는 Breeder입니다[1].,[1496696],"[""브리더""]","[1496696, 467905, 1551025]","[""브리더"", ""하우 투 메이크 어 킬링"", ""스타의 보디가드""]",Faithfulness,0.9033333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.75.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.88, confidence=0.76, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.94, confidence=0.88)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.91 of 1.00, confidence=0.75)
+Score: 0.90 (weighted mean of 3 applicable questions)."
+plot,줄거리,베켓 레드펠로는 정당한 유산을 되찾기 위해 어떤 태도를 보이나요?,"자신의 정당한 유산을 되찾기 위해 어떤 수단도 가리지 않으며, 방해하는 친척의 수와 관계없이 행동합니다.","베켓 레드펠로는 자신의 정당한 유산을 되찾기 위해서라면 그 어떤 수단도 가리지 않으며, 가로막는 친척이 몇 명이든 상관없이 움직이는 태도를 보입니다 [1].",[467905],"[""하우 투 메이크 어 킬링""]","[467905, 1375441, 1248832]","[""하우 투 메이크 어 킬링"", ""프라임타임"", ""디거""]",Answer Correctness,0.93,True,"Decided by jev (TypeSafe AI), minimum confidence 0.86.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.93, confidence=0.86)
+Score: 0.93 (weighted mean of 1 applicable question)."
+plot,줄거리,베켓 레드펠로는 정당한 유산을 되찾기 위해 어떤 태도를 보이나요?,"자신의 정당한 유산을 되찾기 위해 어떤 수단도 가리지 않으며, 방해하는 친척의 수와 관계없이 행동합니다.","베켓 레드펠로는 자신의 정당한 유산을 되찾기 위해서라면 그 어떤 수단도 가리지 않으며, 가로막는 친척이 몇 명이든 상관없이 움직이는 태도를 보입니다 [1].",[467905],"[""하우 투 메이크 어 킬링""]","[467905, 1375441, 1248832]","[""하우 투 메이크 어 킬링"", ""프라임타임"", ""디거""]",Answer Relevancy,0.97,True,"Decided by jev (TypeSafe AI), minimum confidence 0.92.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> clearly holds (P(yes)=0.96, confidence=0.92, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.97)
+Score: 0.97 (weighted mean of 3 applicable questions)."
+plot,줄거리,베켓 레드펠로는 정당한 유산을 되찾기 위해 어떤 태도를 보이나요?,"자신의 정당한 유산을 되찾기 위해 어떤 수단도 가리지 않으며, 방해하는 친척의 수와 관계없이 행동합니다.","베켓 레드펠로는 자신의 정당한 유산을 되찾기 위해서라면 그 어떤 수단도 가리지 않으며, 가로막는 친척이 몇 명이든 상관없이 움직이는 태도를 보입니다 [1].",[467905],"[""하우 투 메이크 어 킬링""]","[467905, 1375441, 1248832]","[""하우 투 메이크 어 킬링"", ""프라임타임"", ""디거""]",Context Precision,0.9416666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.82.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.91, confidence=0.82, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.97 of 1.00, confidence=0.91)
+Score: 0.94 (weighted mean of 3 applicable questions)."
+plot,줄거리,베켓 레드펠로는 정당한 유산을 되찾기 위해 어떤 태도를 보이나요?,"자신의 정당한 유산을 되찾기 위해 어떤 수단도 가리지 않으며, 방해하는 친척의 수와 관계없이 행동합니다.","베켓 레드펠로는 자신의 정당한 유산을 되찾기 위해서라면 그 어떤 수단도 가리지 않으며, 가로막는 친척이 몇 명이든 상관없이 움직이는 태도를 보입니다 [1].",[467905],"[""하우 투 메이크 어 킬링""]","[467905, 1375441, 1248832]","[""하우 투 메이크 어 킬링"", ""프라임타임"", ""디거""]",Context Recall,0.9683333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.90.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.95, confidence=0.90, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.99)
+Score: 0.97 (weighted mean of 3 applicable questions)."
+plot,줄거리,베켓 레드펠로는 정당한 유산을 되찾기 위해 어떤 태도를 보이나요?,"자신의 정당한 유산을 되찾기 위해 어떤 수단도 가리지 않으며, 방해하는 친척의 수와 관계없이 행동합니다.","베켓 레드펠로는 자신의 정당한 유산을 되찾기 위해서라면 그 어떤 수단도 가리지 않으며, 가로막는 친척이 몇 명이든 상관없이 움직이는 태도를 보입니다 [1].",[467905],"[""하우 투 메이크 어 킬링""]","[467905, 1375441, 1248832]","[""하우 투 메이크 어 킬링"", ""프라임타임"", ""디거""]",Context Relevancy,0.14833333333333332,False,"Decided by jev (TypeSafe AI), minimum confidence 0.82.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> clearly fails (P(yes)=0.09, confidence=0.82, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> clearly fails (P(yes)=0.06, confidence=0.88)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.35 of 1.00, confidence=0.94)
+Score: 0.15 (weighted mean of 3 applicable questions)."
+plot,줄거리,베켓 레드펠로는 정당한 유산을 되찾기 위해 어떤 태도를 보이나요?,"자신의 정당한 유산을 되찾기 위해 어떤 수단도 가리지 않으며, 방해하는 친척의 수와 관계없이 행동합니다.","베켓 레드펠로는 자신의 정당한 유산을 되찾기 위해서라면 그 어떤 수단도 가리지 않으며, 가로막는 친척이 몇 명이든 상관없이 움직이는 태도를 보입니다 [1].",[467905],"[""하우 투 메이크 어 킬링""]","[467905, 1375441, 1248832]","[""하우 투 메이크 어 킬링"", ""프라임타임"", ""디거""]",Faithfulness,0.9524999999999999,True,"Decided by jev (TypeSafe AI), minimum confidence 0.88.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.94, confidence=0.88, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.95, confidence=0.90)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.98 of 1.00, confidence=0.95)
+Score: 0.95 (weighted mean of 3 applicable questions)."
+plot,줄거리,"오크 스트리트 마을이 선사시대로 옮겨진 뒤 어떤 위협이 시작되고, 플랫 가족은 어떤 문제에 직면하나요?","마을은 공룡들의 사냥터가 되고 육지와 하늘, 물속의 거대 포식자들이 공격합니다. 플랫 가족은 살아남아 원래 일상으로 돌아갈 수 있을지라는 과제에 놓입니다.","‘오크 스트리트’ 마을이 하루아침에 통째로 선사시대로 옮겨지면서, 익숙했던 집과 골목이 공룡들의 사냥터로 변하고 육지와 하늘, 물속까지 점령한 거대 포식자들의 무차별 공격이 시작됩니다 [1]. 이에 ‘플랫’ 가족은 무사히 살아남아 원래의 일상으로 돌아갈 수 있을지 문제를 마주합니다 [1].",[1101383],"[""오크 스트리트의 마지막 날""]","[1101383, 1195803, 1058424]","[""오크 스트리트의 마지막 날"", ""위커"", ""호프""]",Answer Correctness,0.92,True,"Decided by jev (TypeSafe AI), minimum confidence 0.84.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.92, confidence=0.84)
+Score: 0.92 (weighted mean of 1 applicable question)."
+plot,줄거리,"오크 스트리트 마을이 선사시대로 옮겨진 뒤 어떤 위협이 시작되고, 플랫 가족은 어떤 문제에 직면하나요?","마을은 공룡들의 사냥터가 되고 육지와 하늘, 물속의 거대 포식자들이 공격합니다. 플랫 가족은 살아남아 원래 일상으로 돌아갈 수 있을지라는 과제에 놓입니다.","‘오크 스트리트’ 마을이 하루아침에 통째로 선사시대로 옮겨지면서, 익숙했던 집과 골목이 공룡들의 사냥터로 변하고 육지와 하늘, 물속까지 점령한 거대 포식자들의 무차별 공격이 시작됩니다 [1]. 이에 ‘플랫’ 가족은 무사히 살아남아 원래의 일상으로 돌아갈 수 있을지 문제를 마주합니다 [1].",[1101383],"[""오크 스트리트의 마지막 날""]","[1101383, 1195803, 1058424]","[""오크 스트리트의 마지막 날"", ""위커"", ""호프""]",Answer Relevancy,0.9658333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.90.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> clearly holds (P(yes)=0.95, confidence=0.90, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.99)
+Score: 0.97 (weighted mean of 3 applicable questions)."
+plot,줄거리,"오크 스트리트 마을이 선사시대로 옮겨진 뒤 어떤 위협이 시작되고, 플랫 가족은 어떤 문제에 직면하나요?","마을은 공룡들의 사냥터가 되고 육지와 하늘, 물속의 거대 포식자들이 공격합니다. 플랫 가족은 살아남아 원래 일상으로 돌아갈 수 있을지라는 과제에 놓입니다.","‘오크 스트리트’ 마을이 하루아침에 통째로 선사시대로 옮겨지면서, 익숙했던 집과 골목이 공룡들의 사냥터로 변하고 육지와 하늘, 물속까지 점령한 거대 포식자들의 무차별 공격이 시작됩니다 [1]. 이에 ‘플랫’ 가족은 무사히 살아남아 원래의 일상으로 돌아갈 수 있을지 문제를 마주합니다 [1].",[1101383],"[""오크 스트리트의 마지막 날""]","[1101383, 1195803, 1058424]","[""오크 스트리트의 마지막 날"", ""위커"", ""호프""]",Context Precision,0.9433333333333334,True,"Decided by jev (TypeSafe AI), minimum confidence 0.77.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.93, confidence=0.86, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.92 of 1.00, confidence=0.77)
+Score: 0.94 (weighted mean of 3 applicable questions)."
+plot,줄거리,"오크 스트리트 마을이 선사시대로 옮겨진 뒤 어떤 위협이 시작되고, 플랫 가족은 어떤 문제에 직면하나요?","마을은 공룡들의 사냥터가 되고 육지와 하늘, 물속의 거대 포식자들이 공격합니다. 플랫 가족은 살아남아 원래 일상으로 돌아갈 수 있을지라는 과제에 놓입니다.","‘오크 스트리트’ 마을이 하루아침에 통째로 선사시대로 옮겨지면서, 익숙했던 집과 골목이 공룡들의 사냥터로 변하고 육지와 하늘, 물속까지 점령한 거대 포식자들의 무차별 공격이 시작됩니다 [1]. 이에 ‘플랫’ 가족은 무사히 살아남아 원래의 일상으로 돌아갈 수 있을지 문제를 마주합니다 [1].",[1101383],"[""오크 스트리트의 마지막 날""]","[1101383, 1195803, 1058424]","[""오크 스트리트의 마지막 날"", ""위커"", ""호프""]",Context Recall,0.9741666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.92.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.96, confidence=0.92, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=1.00)
+Score: 0.97 (weighted mean of 3 applicable questions)."
+plot,줄거리,"오크 스트리트 마을이 선사시대로 옮겨진 뒤 어떤 위협이 시작되고, 플랫 가족은 어떤 문제에 직면하나요?","마을은 공룡들의 사냥터가 되고 육지와 하늘, 물속의 거대 포식자들이 공격합니다. 플랫 가족은 살아남아 원래 일상으로 돌아갈 수 있을지라는 과제에 놓입니다.","‘오크 스트리트’ 마을이 하루아침에 통째로 선사시대로 옮겨지면서, 익숙했던 집과 골목이 공룡들의 사냥터로 변하고 육지와 하늘, 물속까지 점령한 거대 포식자들의 무차별 공격이 시작됩니다 [1]. 이에 ‘플랫’ 가족은 무사히 살아남아 원래의 일상으로 돌아갈 수 있을지 문제를 마주합니다 [1].",[1101383],"[""오크 스트리트의 마지막 날""]","[1101383, 1195803, 1058424]","[""오크 스트리트의 마지막 날"", ""위커"", ""호프""]",Context Relevancy,0.18166666666666667,False,"Decided by jev (TypeSafe AI), minimum confidence 0.76.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> clearly fails (P(yes)=0.12, confidence=0.76, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> clearly fails (P(yes)=0.08, confidence=0.84)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.41 of 1.00, confidence=0.77)
+Score: 0.18 (weighted mean of 3 applicable questions)."
+plot,줄거리,"오크 스트리트 마을이 선사시대로 옮겨진 뒤 어떤 위협이 시작되고, 플랫 가족은 어떤 문제에 직면하나요?","마을은 공룡들의 사냥터가 되고 육지와 하늘, 물속의 거대 포식자들이 공격합니다. 플랫 가족은 살아남아 원래 일상으로 돌아갈 수 있을지라는 과제에 놓입니다.","‘오크 스트리트’ 마을이 하루아침에 통째로 선사시대로 옮겨지면서, 익숙했던 집과 골목이 공룡들의 사냥터로 변하고 육지와 하늘, 물속까지 점령한 거대 포식자들의 무차별 공격이 시작됩니다 [1]. 이에 ‘플랫’ 가족은 무사히 살아남아 원래의 일상으로 돌아갈 수 있을지 문제를 마주합니다 [1].",[1101383],"[""오크 스트리트의 마지막 날""]","[1101383, 1195803, 1058424]","[""오크 스트리트의 마지막 날"", ""위커"", ""호프""]",Faithfulness,0.9233333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.78.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.89, confidence=0.78, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.94, confidence=0.88)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.97 of 1.00, confidence=0.93)
+Score: 0.92 (weighted mean of 3 applicable questions)."
+plot,줄거리,딸이 납치된 뒤 왕웨이는 누구와 힘을 합쳐 무엇을 하나요?,"부패한 경찰이 외면하자 왕웨이는 딸을 직접 찾고, 실종된 아내를 찾는 기자 나빈과 힘을 합쳐 범죄 조직의 심장부로 돌진합니다.",왕웨이는 실종된 아내를 찾는 기자인 나빈과 힘을 합쳐 조직의 심장부로 돌진합니다[1].,[1280738],"[""퓨리어스""]","[1280738, 1294189, 791523]","[""퓨리어스"", ""더 몽구스"", ""와일드우드""]",Answer Correctness,0.38,False,"Decided by jev (TypeSafe AI), minimum confidence 0.24.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> unclear (P(yes)=0.38, confidence=0.24)
+Score: 0.38 (weighted mean of 1 applicable question)."
+plot,줄거리,딸이 납치된 뒤 왕웨이는 누구와 힘을 합쳐 무엇을 하나요?,"부패한 경찰이 외면하자 왕웨이는 딸을 직접 찾고, 실종된 아내를 찾는 기자 나빈과 힘을 합쳐 범죄 조직의 심장부로 돌진합니다.",왕웨이는 실종된 아내를 찾는 기자인 나빈과 힘을 합쳐 조직의 심장부로 돌진합니다[1].,[1280738],"[""퓨리어스""]","[1280738, 1294189, 791523]","[""퓨리어스"", ""더 몽구스"", ""와일드우드""]",Answer Relevancy,0.8325,True,"Decided by jev (TypeSafe AI), minimum confidence 0.55.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> likely holds (P(yes)=0.84, confidence=0.68, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.87, confidence=0.74)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""Most of it"" (expected level=0.78 of 1.00, confidence=0.55)
+Score: 0.83 (weighted mean of 3 applicable questions)."
+plot,줄거리,딸이 납치된 뒤 왕웨이는 누구와 힘을 합쳐 무엇을 하나요?,"부패한 경찰이 외면하자 왕웨이는 딸을 직접 찾고, 실종된 아내를 찾는 기자 나빈과 힘을 합쳐 범죄 조직의 심장부로 돌진합니다.",왕웨이는 실종된 아내를 찾는 기자인 나빈과 힘을 합쳐 조직의 심장부로 돌진합니다[1].,[1280738],"[""퓨리어스""]","[1280738, 1294189, 791523]","[""퓨리어스"", ""더 몽구스"", ""와일드우드""]",Context Precision,0.9441666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.84.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.92, confidence=0.84, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.96 of 1.00, confidence=0.87)
+Score: 0.94 (weighted mean of 3 applicable questions)."
+plot,줄거리,딸이 납치된 뒤 왕웨이는 누구와 힘을 합쳐 무엇을 하나요?,"부패한 경찰이 외면하자 왕웨이는 딸을 직접 찾고, 실종된 아내를 찾는 기자 나빈과 힘을 합쳐 범죄 조직의 심장부로 돌진합니다.",왕웨이는 실종된 아내를 찾는 기자인 나빈과 힘을 합쳐 조직의 심장부로 돌진합니다[1].,[1280738],"[""퓨리어스""]","[1280738, 1294189, 791523]","[""퓨리어스"", ""더 몽구스"", ""와일드우드""]",Context Recall,0.9533333333333334,True,"Decided by jev (TypeSafe AI), minimum confidence 0.86.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.93, confidence=0.86, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=0.98 of 1.00, confidence=0.96)
+Score: 0.95 (weighted mean of 3 applicable questions)."
+plot,줄거리,딸이 납치된 뒤 왕웨이는 누구와 힘을 합쳐 무엇을 하나요?,"부패한 경찰이 외면하자 왕웨이는 딸을 직접 찾고, 실종된 아내를 찾는 기자 나빈과 힘을 합쳐 범죄 조직의 심장부로 돌진합니다.",왕웨이는 실종된 아내를 찾는 기자인 나빈과 힘을 합쳐 조직의 심장부로 돌진합니다[1].,[1280738],"[""퓨리어스""]","[1280738, 1294189, 791523]","[""퓨리어스"", ""더 몽구스"", ""와일드우드""]",Context Relevancy,0.17750000000000002,False,"Decided by jev (TypeSafe AI), minimum confidence 0.70.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> clearly fails (P(yes)=0.10, confidence=0.80, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> likely fails (P(yes)=0.15, confidence=0.70)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.36 of 1.00, confidence=0.89)
+Score: 0.18 (weighted mean of 3 applicable questions)."
+plot,줄거리,딸이 납치된 뒤 왕웨이는 누구와 힘을 합쳐 무엇을 하나요?,"부패한 경찰이 외면하자 왕웨이는 딸을 직접 찾고, 실종된 아내를 찾는 기자 나빈과 힘을 합쳐 범죄 조직의 심장부로 돌진합니다.",왕웨이는 실종된 아내를 찾는 기자인 나빈과 힘을 합쳐 조직의 심장부로 돌진합니다[1].,[1280738],"[""퓨리어스""]","[1280738, 1294189, 791523]","[""퓨리어스"", ""더 몽구스"", ""와일드우드""]",Faithfulness,0.8783333333333334,True,"Decided by jev (TypeSafe AI), minimum confidence 0.72.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.86, confidence=0.72, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.88, confidence=0.76)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.91 of 1.00, confidence=0.73)
+Score: 0.88 (weighted mean of 3 applicable questions)."
+plot,줄거리,기도라가 나타난 뒤 코이치는 어떤 결심을 하나요?,"살아남았다는 죄책감을 안고, 지켜야 할 가족을 뒤로한 채 다시 조종석에 오르기로 결심합니다.",코이치는 살아남았다는 죄책감을 안고 지켜야 할 가족을 뒤로한 채 또다시 조종석에 오를 결심을 한다. 세 번째 기회는 없으며 모든 것이 그곳에서 끝난다는 각오도 보인다[1].,[1381071],"[""고질라 마이너스 제로""]","[1381071, 1204680, 1300968]","[""고질라 마이너스 제로"", ""코요테 vs. 애크미"", ""헝거게임 50번째 추첨의 날""]",Answer Correctness,0.8,True,"Decided by jev (TypeSafe AI), minimum confidence 0.60.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> likely holds (P(yes)=0.80, confidence=0.60)
+Score: 0.80 (weighted mean of 1 applicable question)."
+plot,줄거리,기도라가 나타난 뒤 코이치는 어떤 결심을 하나요?,"살아남았다는 죄책감을 안고, 지켜야 할 가족을 뒤로한 채 다시 조종석에 오르기로 결심합니다.",코이치는 살아남았다는 죄책감을 안고 지켜야 할 가족을 뒤로한 채 또다시 조종석에 오를 결심을 한다. 세 번째 기회는 없으며 모든 것이 그곳에서 끝난다는 각오도 보인다[1].,[1381071],"[""고질라 마이너스 제로""]","[1381071, 1204680, 1300968]","[""고질라 마이너스 제로"", ""코요테 vs. 애크미"", ""헝거게임 50번째 추첨의 날""]",Answer Relevancy,0.9158333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.78.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> clearly holds (P(yes)=0.89, confidence=0.78, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.96, confidence=0.92)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.92 of 1.00, confidence=0.78)
+Score: 0.92 (weighted mean of 3 applicable questions)."
+plot,줄거리,기도라가 나타난 뒤 코이치는 어떤 결심을 하나요?,"살아남았다는 죄책감을 안고, 지켜야 할 가족을 뒤로한 채 다시 조종석에 오르기로 결심합니다.",코이치는 살아남았다는 죄책감을 안고 지켜야 할 가족을 뒤로한 채 또다시 조종석에 오를 결심을 한다. 세 번째 기회는 없으며 모든 것이 그곳에서 끝난다는 각오도 보인다[1].,[1381071],"[""고질라 마이너스 제로""]","[1381071, 1204680, 1300968]","[""고질라 마이너스 제로"", ""코요테 vs. 애크미"", ""헝거게임 50번째 추첨의 날""]",Context Precision,0.94,True,"Decided by jev (TypeSafe AI), minimum confidence 0.83.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.92, confidence=0.84, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.94 of 1.00, confidence=0.83)
+Score: 0.94 (weighted mean of 3 applicable questions)."
+plot,줄거리,기도라가 나타난 뒤 코이치는 어떤 결심을 하나요?,"살아남았다는 죄책감을 안고, 지켜야 할 가족을 뒤로한 채 다시 조종석에 오르기로 결심합니다.",코이치는 살아남았다는 죄책감을 안고 지켜야 할 가족을 뒤로한 채 또다시 조종석에 오를 결심을 한다. 세 번째 기회는 없으며 모든 것이 그곳에서 끝난다는 각오도 보인다[1].,[1381071],"[""고질라 마이너스 제로""]","[1381071, 1204680, 1300968]","[""고질라 마이너스 제로"", ""코요테 vs. 애크미"", ""헝거게임 50번째 추첨의 날""]",Context Recall,0.9633333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.88.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.94, confidence=0.88, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.99)
+Score: 0.96 (weighted mean of 3 applicable questions)."
+plot,줄거리,기도라가 나타난 뒤 코이치는 어떤 결심을 하나요?,"살아남았다는 죄책감을 안고, 지켜야 할 가족을 뒤로한 채 다시 조종석에 오르기로 결심합니다.",코이치는 살아남았다는 죄책감을 안고 지켜야 할 가족을 뒤로한 채 또다시 조종석에 오를 결심을 한다. 세 번째 기회는 없으며 모든 것이 그곳에서 끝난다는 각오도 보인다[1].,[1381071],"[""고질라 마이너스 제로""]","[1381071, 1204680, 1300968]","[""고질라 마이너스 제로"", ""코요테 vs. 애크미"", ""헝거게임 50번째 추첨의 날""]",Context Relevancy,0.1825,False,"Decided by jev (TypeSafe AI), minimum confidence 0.76.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> clearly fails (P(yes)=0.11, confidence=0.78, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> clearly fails (P(yes)=0.12, confidence=0.76)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.39 of 1.00, confidence=0.81)
+Score: 0.18 (weighted mean of 3 applicable questions)."
+plot,줄거리,기도라가 나타난 뒤 코이치는 어떤 결심을 하나요?,"살아남았다는 죄책감을 안고, 지켜야 할 가족을 뒤로한 채 다시 조종석에 오르기로 결심합니다.",코이치는 살아남았다는 죄책감을 안고 지켜야 할 가족을 뒤로한 채 또다시 조종석에 오를 결심을 한다. 세 번째 기회는 없으며 모든 것이 그곳에서 끝난다는 각오도 보인다[1].,[1381071],"[""고질라 마이너스 제로""]","[1381071, 1204680, 1300968]","[""고질라 마이너스 제로"", ""코요테 vs. 애크미"", ""헝거게임 50번째 추첨의 날""]",Faithfulness,0.8525,True,"Decided by jev (TypeSafe AI), minimum confidence 0.60.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> likely holds (P(yes)=0.80, confidence=0.60, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.86, confidence=0.72)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.95 of 1.00, confidence=0.87)
+Score: 0.85 (weighted mean of 3 applicable questions)."
+plot,줄거리,거대한 쓰나미 생존자 라벤은 섬에서 어떤 선택을 해야 하나요?,새로운 공포가 나타나자 라벤은 자유가 위태로워지더라도 역사가 반복되는 것을 막아야 합니다.,"거대한 쓰나미에서 살아남은 라벤은 오메가라고 불리는 거대 생물들이 사는 외딴섬 교도소에 유배됩니다[1]. 새로운 공포가 나타나자, 그녀는 자유가 위태로워지더라도 역사가 반복되는 것을 막아야만 합니다[1].",[1796104],"[""오메가""]","[1796104, 1290821, 1248832]","[""오메가"", ""쉘터"", ""디거""]",Answer Correctness,0.85,True,"Decided by jev (TypeSafe AI), minimum confidence 0.70.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.85, confidence=0.70)
+Score: 0.85 (weighted mean of 1 applicable question)."
+plot,줄거리,거대한 쓰나미 생존자 라벤은 섬에서 어떤 선택을 해야 하나요?,새로운 공포가 나타나자 라벤은 자유가 위태로워지더라도 역사가 반복되는 것을 막아야 합니다.,"거대한 쓰나미에서 살아남은 라벤은 오메가라고 불리는 거대 생물들이 사는 외딴섬 교도소에 유배됩니다[1]. 새로운 공포가 나타나자, 그녀는 자유가 위태로워지더라도 역사가 반복되는 것을 막아야만 합니다[1].",[1796104],"[""오메가""]","[1796104, 1290821, 1248832]","[""오메가"", ""쉘터"", ""디거""]",Answer Relevancy,0.8133333333333334,True,"Decided by jev (TypeSafe AI), minimum confidence 0.44.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> likely holds (P(yes)=0.81, confidence=0.62, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> likely holds (P(yes)=0.82, confidence=0.64)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.81 of 1.00, confidence=0.44)
+Score: 0.81 (weighted mean of 3 applicable questions)."
+plot,줄거리,거대한 쓰나미 생존자 라벤은 섬에서 어떤 선택을 해야 하나요?,새로운 공포가 나타나자 라벤은 자유가 위태로워지더라도 역사가 반복되는 것을 막아야 합니다.,"거대한 쓰나미에서 살아남은 라벤은 오메가라고 불리는 거대 생물들이 사는 외딴섬 교도소에 유배됩니다[1]. 새로운 공포가 나타나자, 그녀는 자유가 위태로워지더라도 역사가 반복되는 것을 막아야만 합니다[1].",[1796104],"[""오메가""]","[1796104, 1290821, 1248832]","[""오메가"", ""쉘터"", ""디거""]",Context Precision,0.94,True,"Decided by jev (TypeSafe AI), minimum confidence 0.83.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.92, confidence=0.84, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.94 of 1.00, confidence=0.83)
+Score: 0.94 (weighted mean of 3 applicable questions)."
+plot,줄거리,거대한 쓰나미 생존자 라벤은 섬에서 어떤 선택을 해야 하나요?,새로운 공포가 나타나자 라벤은 자유가 위태로워지더라도 역사가 반복되는 것을 막아야 합니다.,"거대한 쓰나미에서 살아남은 라벤은 오메가라고 불리는 거대 생물들이 사는 외딴섬 교도소에 유배됩니다[1]. 새로운 공포가 나타나자, 그녀는 자유가 위태로워지더라도 역사가 반복되는 것을 막아야만 합니다[1].",[1796104],"[""오메가""]","[1796104, 1290821, 1248832]","[""오메가"", ""쉘터"", ""디거""]",Context Recall,0.9733333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.92.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.96, confidence=0.92, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.99)
+Score: 0.97 (weighted mean of 3 applicable questions)."
+plot,줄거리,거대한 쓰나미 생존자 라벤은 섬에서 어떤 선택을 해야 하나요?,새로운 공포가 나타나자 라벤은 자유가 위태로워지더라도 역사가 반복되는 것을 막아야 합니다.,"거대한 쓰나미에서 살아남은 라벤은 오메가라고 불리는 거대 생물들이 사는 외딴섬 교도소에 유배됩니다[1]. 새로운 공포가 나타나자, 그녀는 자유가 위태로워지더라도 역사가 반복되는 것을 막아야만 합니다[1].",[1796104],"[""오메가""]","[1796104, 1290821, 1248832]","[""오메가"", ""쉘터"", ""디거""]",Context Relevancy,0.19749999999999998,False,"Decided by jev (TypeSafe AI), minimum confidence 0.64.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> clearly fails (P(yes)=0.11, confidence=0.78, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> likely fails (P(yes)=0.18, confidence=0.64)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.39 of 1.00, confidence=0.80)
+Score: 0.20 (weighted mean of 3 applicable questions)."
+plot,줄거리,거대한 쓰나미 생존자 라벤은 섬에서 어떤 선택을 해야 하나요?,새로운 공포가 나타나자 라벤은 자유가 위태로워지더라도 역사가 반복되는 것을 막아야 합니다.,"거대한 쓰나미에서 살아남은 라벤은 오메가라고 불리는 거대 생물들이 사는 외딴섬 교도소에 유배됩니다[1]. 새로운 공포가 나타나자, 그녀는 자유가 위태로워지더라도 역사가 반복되는 것을 막아야만 합니다[1].",[1796104],"[""오메가""]","[1796104, 1290821, 1248832]","[""오메가"", ""쉘터"", ""디거""]",Faithfulness,0.9308333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.80.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.90, confidence=0.80, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.95, confidence=0.90)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.97 of 1.00, confidence=0.92)
+Score: 0.93 (weighted mean of 3 applicable questions)."
+director_cast,감독·출연,하우 투 메이크 어 킬링의 감독 존 패튼 포드의 원어 표기는 무엇인가요?,John Patton Ford,존 패튼 포드의 원어 표기는 John Patton Ford입니다 [1].,[467905],"[""하우 투 메이크 어 킬링""]","[467905, 1301421, 1375441]","[""하우 투 메이크 어 킬링"", ""양탐정 릴리"", ""프라임타임""]",Answer Correctness,0.93,True,"Decided by jev (TypeSafe AI), minimum confidence 0.86.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.93, confidence=0.86)
+Score: 0.93 (weighted mean of 1 applicable question)."
+director_cast,감독·출연,하우 투 메이크 어 킬링의 감독 존 패튼 포드의 원어 표기는 무엇인가요?,John Patton Ford,존 패튼 포드의 원어 표기는 John Patton Ford입니다 [1].,[467905],"[""하우 투 메이크 어 킬링""]","[467905, 1301421, 1375441]","[""하우 투 메이크 어 킬링"", ""양탐정 릴리"", ""프라임타임""]",Answer Relevancy,0.9166666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.75.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> clearly holds (P(yes)=0.89, confidence=0.78, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.92 of 1.00, confidence=0.75)
+Score: 0.92 (weighted mean of 3 applicable questions)."
+director_cast,감독·출연,하우 투 메이크 어 킬링의 감독 존 패튼 포드의 원어 표기는 무엇인가요?,John Patton Ford,존 패튼 포드의 원어 표기는 John Patton Ford입니다 [1].,[467905],"[""하우 투 메이크 어 킬링""]","[467905, 1301421, 1375441]","[""하우 투 메이크 어 킬링"", ""양탐정 릴리"", ""프라임타임""]",Context Precision,0.9275,True,"Decided by jev (TypeSafe AI), minimum confidence 0.80.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.90, confidence=0.80, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.93 of 1.00, confidence=0.80)
+Score: 0.93 (weighted mean of 3 applicable questions)."
+director_cast,감독·출연,하우 투 메이크 어 킬링의 감독 존 패튼 포드의 원어 표기는 무엇인가요?,John Patton Ford,존 패튼 포드의 원어 표기는 John Patton Ford입니다 [1].,[467905],"[""하우 투 메이크 어 킬링""]","[467905, 1301421, 1375441]","[""하우 투 메이크 어 킬링"", ""양탐정 릴리"", ""프라임타임""]",Context Recall,0.9841666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=1.00)
+Score: 0.98 (weighted mean of 3 applicable questions)."
+director_cast,감독·출연,하우 투 메이크 어 킬링의 감독 존 패튼 포드의 원어 표기는 무엇인가요?,John Patton Ford,존 패튼 포드의 원어 표기는 John Patton Ford입니다 [1].,[467905],"[""하우 투 메이크 어 킬링""]","[467905, 1301421, 1375441]","[""하우 투 메이크 어 킬링"", ""양탐정 릴리"", ""프라임타임""]",Context Relevancy,0.21250000000000002,False,"Decided by jev (TypeSafe AI), minimum confidence 0.52.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> clearly fails (P(yes)=0.12, confidence=0.76, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> likely fails (P(yes)=0.24, confidence=0.52)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.37 of 1.00, confidence=0.88)
+Score: 0.21 (weighted mean of 3 applicable questions)."
+director_cast,감독·출연,하우 투 메이크 어 킬링의 감독 존 패튼 포드의 원어 표기는 무엇인가요?,John Patton Ford,존 패튼 포드의 원어 표기는 John Patton Ford입니다 [1].,[467905],"[""하우 투 메이크 어 킬링""]","[467905, 1301421, 1375441]","[""하우 투 메이크 어 킬링"", ""양탐정 릴리"", ""프라임타임""]",Faithfulness,0.8899999999999999,True,"Decided by jev (TypeSafe AI), minimum confidence 0.68.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> likely holds (P(yes)=0.84, confidence=0.68, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.96, confidence=0.92)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.92 of 1.00, confidence=0.77)
+Score: 0.89 (weighted mean of 3 applicable questions)."
+director_cast,감독·출연,워리어 키드 출연진 중 조코 윌링크의 원어 표기는 무엇인가요?,Jocko Willink,워리어 키드의 출연 원어명에는 Jocko Willink로 표기되어 있습니다 [1].,[1280115],"[""'워리어 키드' - Way of the Warrior Kid""]","[1280115, 1204680, 1538497]","[""'워리어 키드' - Way of the Warrior Kid"", ""코요테 vs. 애크미"", ""헥스: 마녀왕국""]",Answer Correctness,0.91,True,"Decided by jev (TypeSafe AI), minimum confidence 0.82.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.91, confidence=0.82)
+Score: 0.91 (weighted mean of 1 applicable question)."
+director_cast,감독·출연,워리어 키드 출연진 중 조코 윌링크의 원어 표기는 무엇인가요?,Jocko Willink,워리어 키드의 출연 원어명에는 Jocko Willink로 표기되어 있습니다 [1].,[1280115],"[""'워리어 키드' - Way of the Warrior Kid""]","[1280115, 1204680, 1538497]","[""'워리어 키드' - Way of the Warrior Kid"", ""코요테 vs. 애크미"", ""헥스: 마녀왕국""]",Answer Relevancy,0.9341666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.82.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> clearly holds (P(yes)=0.93, confidence=0.86, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.94, confidence=0.88)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.94 of 1.00, confidence=0.82)
+Score: 0.93 (weighted mean of 3 applicable questions)."
+director_cast,감독·출연,워리어 키드 출연진 중 조코 윌링크의 원어 표기는 무엇인가요?,Jocko Willink,워리어 키드의 출연 원어명에는 Jocko Willink로 표기되어 있습니다 [1].,[1280115],"[""'워리어 키드' - Way of the Warrior Kid""]","[1280115, 1204680, 1538497]","[""'워리어 키드' - Way of the Warrior Kid"", ""코요테 vs. 애크미"", ""헥스: 마녀왕국""]",Context Precision,0.9333333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.80.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.90, confidence=0.80, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.96 of 1.00, confidence=0.90)
+Score: 0.93 (weighted mean of 3 applicable questions)."
+director_cast,감독·출연,워리어 키드 출연진 중 조코 윌링크의 원어 표기는 무엇인가요?,Jocko Willink,워리어 키드의 출연 원어명에는 Jocko Willink로 표기되어 있습니다 [1].,[1280115],"[""'워리어 키드' - Way of the Warrior Kid""]","[1280115, 1204680, 1538497]","[""'워리어 키드' - Way of the Warrior Kid"", ""코요테 vs. 애크미"", ""헥스: 마녀왕국""]",Context Recall,0.9733333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.92.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.97, confidence=0.94, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.96, confidence=0.92)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.99)
+Score: 0.97 (weighted mean of 3 applicable questions)."
+director_cast,감독·출연,워리어 키드 출연진 중 조코 윌링크의 원어 표기는 무엇인가요?,Jocko Willink,워리어 키드의 출연 원어명에는 Jocko Willink로 표기되어 있습니다 [1].,[1280115],"[""'워리어 키드' - Way of the Warrior Kid""]","[1280115, 1204680, 1538497]","[""'워리어 키드' - Way of the Warrior Kid"", ""코요테 vs. 애크미"", ""헥스: 마녀왕국""]",Context Relevancy,0.23083333333333333,False,"Decided by jev (TypeSafe AI), minimum confidence 0.48.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> clearly fails (P(yes)=0.14, confidence=0.72, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> likely fails (P(yes)=0.26, confidence=0.48)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.38 of 1.00, confidence=0.85)
+Score: 0.23 (weighted mean of 3 applicable questions)."
+director_cast,감독·출연,워리어 키드 출연진 중 조코 윌링크의 원어 표기는 무엇인가요?,Jocko Willink,워리어 키드의 출연 원어명에는 Jocko Willink로 표기되어 있습니다 [1].,[1280115],"[""'워리어 키드' - Way of the Warrior Kid""]","[1280115, 1204680, 1538497]","[""'워리어 키드' - Way of the Warrior Kid"", ""코요테 vs. 애크미"", ""헥스: 마녀왕국""]",Faithfulness,0.9058333333333334,True,"Decided by jev (TypeSafe AI), minimum confidence 0.74.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.89, confidence=0.78, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.93, confidence=0.86)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.91 of 1.00, confidence=0.74)
+Score: 0.91 (weighted mean of 3 applicable questions)."
+director_cast,감독·출연,브리더 감독 알렉스 고예트의 원어 표기는 무엇인가요?,Alex Goyette,브리더 감독의 원어 표기는 **Alex Goyette**입니다 [1].,[1496696],"[""브리더""]","[1496696, 467905, 1551025]","[""브리더"", ""하우 투 메이크 어 킬링"", ""스타의 보디가드""]",Answer Correctness,0.95,True,"Decided by jev (TypeSafe AI), minimum confidence 0.90.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.95, confidence=0.90)
+Score: 0.95 (weighted mean of 1 applicable question)."
+director_cast,감독·출연,브리더 감독 알렉스 고예트의 원어 표기는 무엇인가요?,Alex Goyette,브리더 감독의 원어 표기는 **Alex Goyette**입니다 [1].,[1496696],"[""브리더""]","[1496696, 467905, 1551025]","[""브리더"", ""하우 투 메이크 어 킬링"", ""스타의 보디가드""]",Answer Relevancy,0.9166666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.69.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> clearly holds (P(yes)=0.90, confidence=0.80, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.90 of 1.00, confidence=0.69)
+Score: 0.92 (weighted mean of 3 applicable questions)."
+director_cast,감독·출연,브리더 감독 알렉스 고예트의 원어 표기는 무엇인가요?,Alex Goyette,브리더 감독의 원어 표기는 **Alex Goyette**입니다 [1].,[1496696],"[""브리더""]","[1496696, 467905, 1551025]","[""브리더"", ""하우 투 메이크 어 킬링"", ""스타의 보디가드""]",Context Precision,0.9275,True,"Decided by jev (TypeSafe AI), minimum confidence 0.76.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.88, confidence=0.76, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.97 of 1.00, confidence=0.92)
+Score: 0.93 (weighted mean of 3 applicable questions)."
+director_cast,감독·출연,브리더 감독 알렉스 고예트의 원어 표기는 무엇인가요?,Alex Goyette,브리더 감독의 원어 표기는 **Alex Goyette**입니다 [1].,[1496696],"[""브리더""]","[1496696, 467905, 1551025]","[""브리더"", ""하우 투 메이크 어 킬링"", ""스타의 보디가드""]",Context Recall,0.9841666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=1.00)
+Score: 0.98 (weighted mean of 3 applicable questions)."
+director_cast,감독·출연,브리더 감독 알렉스 고예트의 원어 표기는 무엇인가요?,Alex Goyette,브리더 감독의 원어 표기는 **Alex Goyette**입니다 [1].,[1496696],"[""브리더""]","[1496696, 467905, 1551025]","[""브리더"", ""하우 투 메이크 어 킬링"", ""스타의 보디가드""]",Context Relevancy,0.2608333333333333,False,"Decided by jev (TypeSafe AI), minimum confidence 0.40.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> likely fails (P(yes)=0.18, confidence=0.64, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> likely fails (P(yes)=0.30, confidence=0.40)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.38 of 1.00, confidence=0.84)
+Score: 0.26 (weighted mean of 3 applicable questions)."
+director_cast,감독·출연,브리더 감독 알렉스 고예트의 원어 표기는 무엇인가요?,Alex Goyette,브리더 감독의 원어 표기는 **Alex Goyette**입니다 [1].,[1496696],"[""브리더""]","[1496696, 467905, 1551025]","[""브리더"", ""하우 투 메이크 어 킬링"", ""스타의 보디가드""]",Faithfulness,0.9299999999999999,True,"Decided by jev (TypeSafe AI), minimum confidence 0.82.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.91, confidence=0.82, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.96, confidence=0.92)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.94 of 1.00, confidence=0.84)
+Score: 0.93 (weighted mean of 3 applicable questions)."
+director_cast,감독·출연,크리스마스에 홀리다 감독 티파니 폴슨의 원어 표기는 무엇인가요?,Tiffany Paulsen,감독의 원어 표기는 Tiffany Paulsen입니다[1].,[1588626],"[""크리스마스에 홀리다""]","[1588626, 1570488, 1567605]","[""크리스마스에 홀리다"", ""반려견의 완벽한 크리스마스"", ""스크루지: 크리스마스 캐럴""]",Answer Correctness,0.91,True,"Decided by jev (TypeSafe AI), minimum confidence 0.82.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.91, confidence=0.82)
+Score: 0.91 (weighted mean of 1 applicable question)."
+director_cast,감독·출연,크리스마스에 홀리다 감독 티파니 폴슨의 원어 표기는 무엇인가요?,Tiffany Paulsen,감독의 원어 표기는 Tiffany Paulsen입니다[1].,[1588626],"[""크리스마스에 홀리다""]","[1588626, 1570488, 1567605]","[""크리스마스에 홀리다"", ""반려견의 완벽한 크리스마스"", ""스크루지: 크리스마스 캐럴""]",Answer Relevancy,0.8825,True,"Decided by jev (TypeSafe AI), minimum confidence 0.66.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> likely holds (P(yes)=0.83, confidence=0.66, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.96, confidence=0.92)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.91 of 1.00, confidence=0.74)
+Score: 0.88 (weighted mean of 3 applicable questions)."
+director_cast,감독·출연,크리스마스에 홀리다 감독 티파니 폴슨의 원어 표기는 무엇인가요?,Tiffany Paulsen,감독의 원어 표기는 Tiffany Paulsen입니다[1].,[1588626],"[""크리스마스에 홀리다""]","[1588626, 1570488, 1567605]","[""크리스마스에 홀리다"", ""반려견의 완벽한 크리스마스"", ""스크루지: 크리스마스 캐럴""]",Context Precision,0.9166666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.74.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.87, confidence=0.74, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.96 of 1.00, confidence=0.87)
+Score: 0.92 (weighted mean of 3 applicable questions)."
+director_cast,감독·출연,크리스마스에 홀리다 감독 티파니 폴슨의 원어 표기는 무엇인가요?,Tiffany Paulsen,감독의 원어 표기는 Tiffany Paulsen입니다[1].,[1588626],"[""크리스마스에 홀리다""]","[1588626, 1570488, 1567605]","[""크리스마스에 홀리다"", ""반려견의 완벽한 크리스마스"", ""스크루지: 크리스마스 캐럴""]",Context Recall,0.9841666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=1.00)
+Score: 0.98 (weighted mean of 3 applicable questions)."
+director_cast,감독·출연,크리스마스에 홀리다 감독 티파니 폴슨의 원어 표기는 무엇인가요?,Tiffany Paulsen,감독의 원어 표기는 Tiffany Paulsen입니다[1].,[1588626],"[""크리스마스에 홀리다""]","[1588626, 1570488, 1567605]","[""크리스마스에 홀리다"", ""반려견의 완벽한 크리스마스"", ""스크루지: 크리스마스 캐럴""]",Context Relevancy,0.3225,False,"Decided by jev (TypeSafe AI), minimum confidence 0.10.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> likely fails (P(yes)=0.22, confidence=0.56, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> unclear (P(yes)=0.45, confidence=0.10)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.40 of 1.00, confidence=0.79)
+Score: 0.32 (weighted mean of 3 applicable questions)."
+director_cast,감독·출연,크리스마스에 홀리다 감독 티파니 폴슨의 원어 표기는 무엇인가요?,Tiffany Paulsen,감독의 원어 표기는 Tiffany Paulsen입니다[1].,[1588626],"[""크리스마스에 홀리다""]","[1588626, 1570488, 1567605]","[""크리스마스에 홀리다"", ""반려견의 완벽한 크리스마스"", ""스크루지: 크리스마스 캐럴""]",Faithfulness,0.9241666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.82.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.91, confidence=0.82, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.93, confidence=0.86)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.95 of 1.00, confidence=0.86)
+Score: 0.92 (weighted mean of 3 applicable questions)."
+director_cast,감독·출연,오메가 감독 저스틴 프라이스의 원어 표기는 무엇인가요?,Justin Price,오메가 영화의 감독 원어 표기는 Justin Price입니다[1].,[1796104],"[""오메가""]","[1796104, 1300968, 1452168]","[""오메가"", ""헝거게임 50번째 추첨의 날"", ""베헤모스!""]",Answer Correctness,0.89,True,"Decided by jev (TypeSafe AI), minimum confidence 0.78.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.89, confidence=0.78)
+Score: 0.89 (weighted mean of 1 applicable question)."
+director_cast,감독·출연,오메가 감독 저스틴 프라이스의 원어 표기는 무엇인가요?,Justin Price,오메가 영화의 감독 원어 표기는 Justin Price입니다[1].,[1796104],"[""오메가""]","[1796104, 1300968, 1452168]","[""오메가"", ""헝거게임 50번째 추첨의 날"", ""베헤모스!""]",Answer Relevancy,0.8975,True,"Decided by jev (TypeSafe AI), minimum confidence 0.55.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> clearly holds (P(yes)=0.89, confidence=0.78, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.96, confidence=0.92)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.85 of 1.00, confidence=0.55)
+Score: 0.90 (weighted mean of 3 applicable questions)."
+director_cast,감독·출연,오메가 감독 저스틴 프라이스의 원어 표기는 무엇인가요?,Justin Price,오메가 영화의 감독 원어 표기는 Justin Price입니다[1].,[1796104],"[""오메가""]","[1796104, 1300968, 1452168]","[""오메가"", ""헝거게임 50번째 추첨의 날"", ""베헤모스!""]",Context Precision,0.9375,True,"Decided by jev (TypeSafe AI), minimum confidence 0.82.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.91, confidence=0.82, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.95 of 1.00, confidence=0.86)
+Score: 0.94 (weighted mean of 3 applicable questions)."
+director_cast,감독·출연,오메가 감독 저스틴 프라이스의 원어 표기는 무엇인가요?,Justin Price,오메가 영화의 감독 원어 표기는 Justin Price입니다[1].,[1796104],"[""오메가""]","[1796104, 1300968, 1452168]","[""오메가"", ""헝거게임 50번째 추첨의 날"", ""베헤모스!""]",Context Recall,0.9791666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.94.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.97, confidence=0.94, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=1.00)
+Score: 0.98 (weighted mean of 3 applicable questions)."
+director_cast,감독·출연,오메가 감독 저스틴 프라이스의 원어 표기는 무엇인가요?,Justin Price,오메가 영화의 감독 원어 표기는 Justin Price입니다[1].,[1796104],"[""오메가""]","[1796104, 1300968, 1452168]","[""오메가"", ""헝거게임 50번째 추첨의 날"", ""베헤모스!""]",Context Relevancy,0.2475,False,"Decided by jev (TypeSafe AI), minimum confidence 0.58.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> likely fails (P(yes)=0.20, confidence=0.60, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> likely fails (P(yes)=0.21, confidence=0.58)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.38 of 1.00, confidence=0.86)
+Score: 0.25 (weighted mean of 3 applicable questions)."
+director_cast,감독·출연,오메가 감독 저스틴 프라이스의 원어 표기는 무엇인가요?,Justin Price,오메가 영화의 감독 원어 표기는 Justin Price입니다[1].,[1796104],"[""오메가""]","[1796104, 1300968, 1452168]","[""오메가"", ""헝거게임 50번째 추첨의 날"", ""베헤모스!""]",Faithfulness,0.9041666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.72.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.86, confidence=0.72, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.95, confidence=0.90)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.95 of 1.00, confidence=0.85)
+Score: 0.90 (weighted mean of 3 applicable questions)."
+genre_language,장르·원어,하우 투 메이크 어 킬링의 장르와 원어 코드는 무엇인가요?,"장르는 코미디, 스릴러, 범죄이며 원어 코드는 en입니다.","하우 투 메이크 어 킬링의 장르는 코미디, 스릴러, 범죄이며 원어 코드는 en입니다 [1].",[467905],"[""하우 투 메이크 어 킬링""]","[467905, 1280115, 1301421]","[""하우 투 메이크 어 킬링"", ""'워리어 키드' - Way of the Warrior Kid"", ""양탐정 릴리""]",Answer Correctness,0.89,True,"Decided by jev (TypeSafe AI), minimum confidence 0.78.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.89, confidence=0.78)
+Score: 0.89 (weighted mean of 1 applicable question)."
+genre_language,장르·원어,하우 투 메이크 어 킬링의 장르와 원어 코드는 무엇인가요?,"장르는 코미디, 스릴러, 범죄이며 원어 코드는 en입니다.","하우 투 메이크 어 킬링의 장르는 코미디, 스릴러, 범죄이며 원어 코드는 en입니다 [1].",[467905],"[""하우 투 메이크 어 킬링""]","[467905, 1280115, 1301421]","[""하우 투 메이크 어 킬링"", ""'워리어 키드' - Way of the Warrior Kid"", ""양탐정 릴리""]",Answer Relevancy,0.9316666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.76.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> clearly holds (P(yes)=0.88, confidence=0.76, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.96)
+Score: 0.93 (weighted mean of 3 applicable questions)."
+genre_language,장르·원어,하우 투 메이크 어 킬링의 장르와 원어 코드는 무엇인가요?,"장르는 코미디, 스릴러, 범죄이며 원어 코드는 en입니다.","하우 투 메이크 어 킬링의 장르는 코미디, 스릴러, 범죄이며 원어 코드는 en입니다 [1].",[467905],"[""하우 투 메이크 어 킬링""]","[467905, 1280115, 1301421]","[""하우 투 메이크 어 킬링"", ""'워리어 키드' - Way of the Warrior Kid"", ""양탐정 릴리""]",Context Precision,0.9216666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.76.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.88, confidence=0.76, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.94 of 1.00, confidence=0.82)
+Score: 0.92 (weighted mean of 3 applicable questions)."
+genre_language,장르·원어,하우 투 메이크 어 킬링의 장르와 원어 코드는 무엇인가요?,"장르는 코미디, 스릴러, 범죄이며 원어 코드는 en입니다.","하우 투 메이크 어 킬링의 장르는 코미디, 스릴러, 범죄이며 원어 코드는 en입니다 [1].",[467905],"[""하우 투 메이크 어 킬링""]","[467905, 1280115, 1301421]","[""하우 투 메이크 어 킬링"", ""'워리어 키드' - Way of the Warrior Kid"", ""양탐정 릴리""]",Context Recall,0.9866666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=1.00)
+Score: 0.99 (weighted mean of 3 applicable questions)."
+genre_language,장르·원어,하우 투 메이크 어 킬링의 장르와 원어 코드는 무엇인가요?,"장르는 코미디, 스릴러, 범죄이며 원어 코드는 en입니다.","하우 투 메이크 어 킬링의 장르는 코미디, 스릴러, 범죄이며 원어 코드는 en입니다 [1].",[467905],"[""하우 투 메이크 어 킬링""]","[467905, 1280115, 1301421]","[""하우 투 메이크 어 킬링"", ""'워리어 키드' - Way of the Warrior Kid"", ""양탐정 릴리""]",Context Relevancy,0.27749999999999997,False,"Decided by jev (TypeSafe AI), minimum confidence 0.06.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> clearly fails (P(yes)=0.13, confidence=0.74, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> unclear (P(yes)=0.47, confidence=0.06)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.38 of 1.00, confidence=0.85)
+Score: 0.28 (weighted mean of 3 applicable questions)."
+genre_language,장르·원어,하우 투 메이크 어 킬링의 장르와 원어 코드는 무엇인가요?,"장르는 코미디, 스릴러, 범죄이며 원어 코드는 en입니다.","하우 투 메이크 어 킬링의 장르는 코미디, 스릴러, 범죄이며 원어 코드는 en입니다 [1].",[467905],"[""하우 투 메이크 어 킬링""]","[467905, 1280115, 1301421]","[""하우 투 메이크 어 킬링"", ""'워리어 키드' - Way of the Warrior Kid"", ""양탐정 릴리""]",Faithfulness,0.9325,True,"Decided by jev (TypeSafe AI), minimum confidence 0.82.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.91, confidence=0.82, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.95, confidence=0.90)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.96 of 1.00, confidence=0.88)
+Score: 0.93 (weighted mean of 3 applicable questions)."
+genre_language,장르·원어,오크 스트리트의 마지막 날의 장르와 원어 코드는 무엇인가요?,"장르는 SF, 미스터리, 스릴러이며 원어 코드는 en입니다.","오크 스트리트의 마지막 날의 장르는 SF, 미스터리, 스릴러이며 원어 코드는 en입니다 [1].",[1101383],"[""오크 스트리트의 마지막 날""]","[1101383, 1153576, 1458300]","[""오크 스트리트의 마지막 날"", ""스트리트 파이터"", ""모스키토 볼: 전장의 마지막 터치다운""]",Answer Correctness,0.88,True,"Decided by jev (TypeSafe AI), minimum confidence 0.76.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.88, confidence=0.76)
+Score: 0.88 (weighted mean of 1 applicable question)."
+genre_language,장르·원어,오크 스트리트의 마지막 날의 장르와 원어 코드는 무엇인가요?,"장르는 SF, 미스터리, 스릴러이며 원어 코드는 en입니다.","오크 스트리트의 마지막 날의 장르는 SF, 미스터리, 스릴러이며 원어 코드는 en입니다 [1].",[1101383],"[""오크 스트리트의 마지막 날""]","[1101383, 1153576, 1458300]","[""오크 스트리트의 마지막 날"", ""스트리트 파이터"", ""모스키토 볼: 전장의 마지막 터치다운""]",Answer Relevancy,0.9133333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.70.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> clearly holds (P(yes)=0.85, confidence=0.70, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.97 of 1.00, confidence=0.93)
+Score: 0.91 (weighted mean of 3 applicable questions)."
+genre_language,장르·원어,오크 스트리트의 마지막 날의 장르와 원어 코드는 무엇인가요?,"장르는 SF, 미스터리, 스릴러이며 원어 코드는 en입니다.","오크 스트리트의 마지막 날의 장르는 SF, 미스터리, 스릴러이며 원어 코드는 en입니다 [1].",[1101383],"[""오크 스트리트의 마지막 날""]","[1101383, 1153576, 1458300]","[""오크 스트리트의 마지막 날"", ""스트리트 파이터"", ""모스키토 볼: 전장의 마지막 터치다운""]",Context Precision,0.9225,True,"Decided by jev (TypeSafe AI), minimum confidence 0.77.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.89, confidence=0.78, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.92 of 1.00, confidence=0.77)
+Score: 0.92 (weighted mean of 3 applicable questions)."
+genre_language,장르·원어,오크 스트리트의 마지막 날의 장르와 원어 코드는 무엇인가요?,"장르는 SF, 미스터리, 스릴러이며 원어 코드는 en입니다.","오크 스트리트의 마지막 날의 장르는 SF, 미스터리, 스릴러이며 원어 코드는 en입니다 [1].",[1101383],"[""오크 스트리트의 마지막 날""]","[1101383, 1153576, 1458300]","[""오크 스트리트의 마지막 날"", ""스트리트 파이터"", ""모스키토 볼: 전장의 마지막 터치다운""]",Context Recall,0.9875,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=1.00)
+Score: 0.99 (weighted mean of 3 applicable questions)."
+genre_language,장르·원어,오크 스트리트의 마지막 날의 장르와 원어 코드는 무엇인가요?,"장르는 SF, 미스터리, 스릴러이며 원어 코드는 en입니다.","오크 스트리트의 마지막 날의 장르는 SF, 미스터리, 스릴러이며 원어 코드는 en입니다 [1].",[1101383],"[""오크 스트리트의 마지막 날""]","[1101383, 1153576, 1458300]","[""오크 스트리트의 마지막 날"", ""스트리트 파이터"", ""모스키토 볼: 전장의 마지막 터치다운""]",Context Relevancy,0.26416666666666666,False,"Decided by jev (TypeSafe AI), minimum confidence 0.20.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> clearly fails (P(yes)=0.14, confidence=0.72, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> unclear (P(yes)=0.40, confidence=0.20)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.38 of 1.00, confidence=0.87)
+Score: 0.26 (weighted mean of 3 applicable questions)."
+genre_language,장르·원어,오크 스트리트의 마지막 날의 장르와 원어 코드는 무엇인가요?,"장르는 SF, 미스터리, 스릴러이며 원어 코드는 en입니다.","오크 스트리트의 마지막 날의 장르는 SF, 미스터리, 스릴러이며 원어 코드는 en입니다 [1].",[1101383],"[""오크 스트리트의 마지막 날""]","[1101383, 1153576, 1458300]","[""오크 스트리트의 마지막 날"", ""스트리트 파이터"", ""모스키토 볼: 전장의 마지막 터치다운""]",Faithfulness,0.9450000000000001,True,"Decided by jev (TypeSafe AI), minimum confidence 0.86.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.93, confidence=0.86, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.96, confidence=0.92)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.96 of 1.00, confidence=0.89)
+Score: 0.95 (weighted mean of 3 applicable questions)."
+genre_language,장르·원어,퓨리어스의 장르와 원어 코드는 무엇인가요?,"장르는 액션, 범죄, 스릴러이며 원어 코드는 zh입니다.","퓨리어스의 장르는 액션, 범죄, 스릴러이며, 원어 코드는 zh입니다[1].",[1280738],"[""퓨리어스""]","[1280738, 1280115, 1401459]","[""퓨리어스"", ""'워리어 키드' - Way of the Warrior Kid"", ""피오르""]",Answer Correctness,0.92,True,"Decided by jev (TypeSafe AI), minimum confidence 0.84.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.92, confidence=0.84)
+Score: 0.92 (weighted mean of 1 applicable question)."
+genre_language,장르·원어,퓨리어스의 장르와 원어 코드는 무엇인가요?,"장르는 액션, 범죄, 스릴러이며 원어 코드는 zh입니다.","퓨리어스의 장르는 액션, 범죄, 스릴러이며, 원어 코드는 zh입니다[1].",[1280738],"[""퓨리어스""]","[1280738, 1280115, 1401459]","[""퓨리어스"", ""'워리어 키드' - Way of the Warrior Kid"", ""피오르""]",Answer Relevancy,0.9450000000000001,True,"Decided by jev (TypeSafe AI), minimum confidence 0.82.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> clearly holds (P(yes)=0.91, confidence=0.82, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.98 of 1.00, confidence=0.95)
+Score: 0.95 (weighted mean of 3 applicable questions)."
+genre_language,장르·원어,퓨리어스의 장르와 원어 코드는 무엇인가요?,"장르는 액션, 범죄, 스릴러이며 원어 코드는 zh입니다.","퓨리어스의 장르는 액션, 범죄, 스릴러이며, 원어 코드는 zh입니다[1].",[1280738],"[""퓨리어스""]","[1280738, 1280115, 1401459]","[""퓨리어스"", ""'워리어 키드' - Way of the Warrior Kid"", ""피오르""]",Context Precision,0.9075,True,"Decided by jev (TypeSafe AI), minimum confidence 0.68.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> likely holds (P(yes)=0.84, confidence=0.68, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.97 of 1.00, confidence=0.92)
+Score: 0.91 (weighted mean of 3 applicable questions)."
+genre_language,장르·원어,퓨리어스의 장르와 원어 코드는 무엇인가요?,"장르는 액션, 범죄, 스릴러이며 원어 코드는 zh입니다.","퓨리어스의 장르는 액션, 범죄, 스릴러이며, 원어 코드는 zh입니다[1].",[1280738],"[""퓨리어스""]","[1280738, 1280115, 1401459]","[""퓨리어스"", ""'워리어 키드' - Way of the Warrior Kid"", ""피오르""]",Context Recall,0.9841666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=1.00)
+Score: 0.98 (weighted mean of 3 applicable questions)."
+genre_language,장르·원어,퓨리어스의 장르와 원어 코드는 무엇인가요?,"장르는 액션, 범죄, 스릴러이며 원어 코드는 zh입니다.","퓨리어스의 장르는 액션, 범죄, 스릴러이며, 원어 코드는 zh입니다[1].",[1280738],"[""퓨리어스""]","[1280738, 1280115, 1401459]","[""퓨리어스"", ""'워리어 키드' - Way of the Warrior Kid"", ""피오르""]",Context Relevancy,0.22249999999999998,False,"Decided by jev (TypeSafe AI), minimum confidence 0.50.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> clearly fails (P(yes)=0.13, confidence=0.74, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> likely fails (P(yes)=0.25, confidence=0.50)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.38 of 1.00, confidence=0.87)
+Score: 0.22 (weighted mean of 3 applicable questions)."
+genre_language,장르·원어,퓨리어스의 장르와 원어 코드는 무엇인가요?,"장르는 액션, 범죄, 스릴러이며 원어 코드는 zh입니다.","퓨리어스의 장르는 액션, 범죄, 스릴러이며, 원어 코드는 zh입니다[1].",[1280738],"[""퓨리어스""]","[1280738, 1280115, 1401459]","[""퓨리어스"", ""'워리어 키드' - Way of the Warrior Kid"", ""피오르""]",Faithfulness,0.9325,True,"Decided by jev (TypeSafe AI), minimum confidence 0.84.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.92, confidence=0.84, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.94, confidence=0.88)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.95 of 1.00, confidence=0.87)
+Score: 0.93 (weighted mean of 3 applicable questions)."
+genre_language,장르·원어,고질라 마이너스 제로의 장르와 원어 코드는 무엇인가요?,"장르는 SF, 공포, 액션이며 원어 코드는 ja입니다.","고질라 마이너스 제로의 장르는 SF, 공포, 액션이며, 원어 코드는 ja입니다. [1]",[1381071],"[""고질라 마이너스 제로""]","[1381071, 1408207, 940009]","[""고질라 마이너스 제로"", ""제로 A.D.: 새로운 시대"", ""레이 건""]",Answer Correctness,0.91,True,"Decided by jev (TypeSafe AI), minimum confidence 0.82.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.91, confidence=0.82)
+Score: 0.91 (weighted mean of 1 applicable question)."
+genre_language,장르·원어,고질라 마이너스 제로의 장르와 원어 코드는 무엇인가요?,"장르는 SF, 공포, 액션이며 원어 코드는 ja입니다.","고질라 마이너스 제로의 장르는 SF, 공포, 액션이며, 원어 코드는 ja입니다. [1]",[1381071],"[""고질라 마이너스 제로""]","[1381071, 1408207, 940009]","[""고질라 마이너스 제로"", ""제로 A.D.: 새로운 시대"", ""레이 건""]",Answer Relevancy,0.8433333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.44.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> likely holds (P(yes)=0.72, confidence=0.44, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.95 of 1.00, confidence=0.86)
+Score: 0.84 (weighted mean of 3 applicable questions)."
+genre_language,장르·원어,고질라 마이너스 제로의 장르와 원어 코드는 무엇인가요?,"장르는 SF, 공포, 액션이며 원어 코드는 ja입니다.","고질라 마이너스 제로의 장르는 SF, 공포, 액션이며, 원어 코드는 ja입니다. [1]",[1381071],"[""고질라 마이너스 제로""]","[1381071, 1408207, 940009]","[""고질라 마이너스 제로"", ""제로 A.D.: 새로운 시대"", ""레이 건""]",Context Precision,0.93,True,"Decided by jev (TypeSafe AI), minimum confidence 0.79.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.90, confidence=0.80, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.93 of 1.00, confidence=0.79)
+Score: 0.93 (weighted mean of 3 applicable questions)."
+genre_language,장르·원어,고질라 마이너스 제로의 장르와 원어 코드는 무엇인가요?,"장르는 SF, 공포, 액션이며 원어 코드는 ja입니다.","고질라 마이너스 제로의 장르는 SF, 공포, 액션이며, 원어 코드는 ja입니다. [1]",[1381071],"[""고질라 마이너스 제로""]","[1381071, 1408207, 940009]","[""고질라 마이너스 제로"", ""제로 A.D.: 새로운 시대"", ""레이 건""]",Context Recall,0.9791666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.94.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.97, confidence=0.94, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=1.00)
+Score: 0.98 (weighted mean of 3 applicable questions)."
+genre_language,장르·원어,고질라 마이너스 제로의 장르와 원어 코드는 무엇인가요?,"장르는 SF, 공포, 액션이며 원어 코드는 ja입니다.","고질라 마이너스 제로의 장르는 SF, 공포, 액션이며, 원어 코드는 ja입니다. [1]",[1381071],"[""고질라 마이너스 제로""]","[1381071, 1408207, 940009]","[""고질라 마이너스 제로"", ""제로 A.D.: 새로운 시대"", ""레이 건""]",Context Relevancy,0.2683333333333333,False,"Decided by jev (TypeSafe AI), minimum confidence 0.12.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> clearly fails (P(yes)=0.13, confidence=0.74, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> unclear (P(yes)=0.44, confidence=0.12)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.37 of 1.00, confidence=0.88)
+Score: 0.27 (weighted mean of 3 applicable questions)."
+genre_language,장르·원어,고질라 마이너스 제로의 장르와 원어 코드는 무엇인가요?,"장르는 SF, 공포, 액션이며 원어 코드는 ja입니다.","고질라 마이너스 제로의 장르는 SF, 공포, 액션이며, 원어 코드는 ja입니다. [1]",[1381071],"[""고질라 마이너스 제로""]","[1381071, 1408207, 940009]","[""고질라 마이너스 제로"", ""제로 A.D.: 새로운 시대"", ""레이 건""]",Faithfulness,0.8866666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.66.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> likely holds (P(yes)=0.83, confidence=0.66, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.93, confidence=0.86)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.96 of 1.00, confidence=0.88)
+Score: 0.89 (weighted mean of 3 applicable questions)."
+genre_language,장르·원어,오메가의 장르와 원어 코드는 무엇인가요?,"장르는 모험, 액션이며 원어 코드는 en입니다.","오메가의 장르는 모험, 액션이며 원어 코드는 en입니다. [1]",[1796104],"[""오메가""]","[1796104, 1480665, 1452168]","[""오메가"", ""콰지모도, 파리의 영혼"", ""베헤모스!""]",Answer Correctness,0.87,True,"Decided by jev (TypeSafe AI), minimum confidence 0.74.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.87, confidence=0.74)
+Score: 0.87 (weighted mean of 1 applicable question)."
+genre_language,장르·원어,오메가의 장르와 원어 코드는 무엇인가요?,"장르는 모험, 액션이며 원어 코드는 en입니다.","오메가의 장르는 모험, 액션이며 원어 코드는 en입니다. [1]",[1796104],"[""오메가""]","[1796104, 1480665, 1452168]","[""오메가"", ""콰지모도, 파리의 영혼"", ""베헤모스!""]",Answer Relevancy,0.875,True,"Decided by jev (TypeSafe AI), minimum confidence 0.62.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> likely holds (P(yes)=0.81, confidence=0.62, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.90 of 1.00, confidence=0.71)
+Score: 0.88 (weighted mean of 3 applicable questions)."
+genre_language,장르·원어,오메가의 장르와 원어 코드는 무엇인가요?,"장르는 모험, 액션이며 원어 코드는 en입니다.","오메가의 장르는 모험, 액션이며 원어 코드는 en입니다. [1]",[1796104],"[""오메가""]","[1796104, 1480665, 1452168]","[""오메가"", ""콰지모도, 파리의 영혼"", ""베헤모스!""]",Context Precision,0.9508333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.80.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.94, confidence=0.88, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.93 of 1.00, confidence=0.80)
+Score: 0.95 (weighted mean of 3 applicable questions)."
+genre_language,장르·원어,오메가의 장르와 원어 코드는 무엇인가요?,"장르는 모험, 액션이며 원어 코드는 en입니다.","오메가의 장르는 모험, 액션이며 원어 코드는 en입니다. [1]",[1796104],"[""오메가""]","[1796104, 1480665, 1452168]","[""오메가"", ""콰지모도, 파리의 영혼"", ""베헤모스!""]",Context Recall,0.9866666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=1.00)
+Score: 0.99 (weighted mean of 3 applicable questions)."
+genre_language,장르·원어,오메가의 장르와 원어 코드는 무엇인가요?,"장르는 모험, 액션이며 원어 코드는 en입니다.","오메가의 장르는 모험, 액션이며 원어 코드는 en입니다. [1]",[1796104],"[""오메가""]","[1796104, 1480665, 1452168]","[""오메가"", ""콰지모도, 파리의 영혼"", ""베헤모스!""]",Context Relevancy,0.22166666666666668,False,"Decided by jev (TypeSafe AI), minimum confidence 0.42.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> clearly fails (P(yes)=0.12, confidence=0.76, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> likely fails (P(yes)=0.29, confidence=0.42)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.36 of 1.00, confidence=0.93)
+Score: 0.22 (weighted mean of 3 applicable questions)."
+genre_language,장르·원어,오메가의 장르와 원어 코드는 무엇인가요?,"장르는 모험, 액션이며 원어 코드는 en입니다.","오메가의 장르는 모험, 액션이며 원어 코드는 en입니다. [1]",[1796104],"[""오메가""]","[1796104, 1480665, 1452168]","[""오메가"", ""콰지모도, 파리의 영혼"", ""베헤모스!""]",Faithfulness,0.9033333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.74.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.87, confidence=0.74, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.93, confidence=0.86)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.94 of 1.00, confidence=0.83)
+Score: 0.90 (weighted mean of 3 applicable questions)."
+release_runtime,개봉일·상영 시간,하우 투 메이크 어 킬링의 개봉일과 상영 시간은 얼마인가요?,2026-02-16에 개봉했고 상영 시간은 105분입니다.,"하우 투 메이크 어 킬링은 2026년 2월 16일에 개봉했고, 상영 시간은 105분입니다 [1].",[467905],"[""하우 투 메이크 어 킬링""]","[467905, 1402181, 1058424]","[""하우 투 메이크 어 킬링"", ""씬"", ""호프""]",Answer Correctness,0.93,True,"Decided by jev (TypeSafe AI), minimum confidence 0.86.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.93, confidence=0.86)
+Score: 0.93 (weighted mean of 1 applicable question)."
+release_runtime,개봉일·상영 시간,하우 투 메이크 어 킬링의 개봉일과 상영 시간은 얼마인가요?,2026-02-16에 개봉했고 상영 시간은 105분입니다.,"하우 투 메이크 어 킬링은 2026년 2월 16일에 개봉했고, 상영 시간은 105분입니다 [1].",[467905],"[""하우 투 메이크 어 킬링""]","[467905, 1402181, 1058424]","[""하우 투 메이크 어 킬링"", ""씬"", ""호프""]",Answer Relevancy,0.9299999999999999,True,"Decided by jev (TypeSafe AI), minimum confidence 0.78.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> clearly holds (P(yes)=0.89, confidence=0.78, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.96 of 1.00, confidence=0.88)
+Score: 0.93 (weighted mean of 3 applicable questions)."
+release_runtime,개봉일·상영 시간,하우 투 메이크 어 킬링의 개봉일과 상영 시간은 얼마인가요?,2026-02-16에 개봉했고 상영 시간은 105분입니다.,"하우 투 메이크 어 킬링은 2026년 2월 16일에 개봉했고, 상영 시간은 105분입니다 [1].",[467905],"[""하우 투 메이크 어 킬링""]","[467905, 1402181, 1058424]","[""하우 투 메이크 어 킬링"", ""씬"", ""호프""]",Context Precision,0.92,True,"Decided by jev (TypeSafe AI), minimum confidence 0.72.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.86, confidence=0.72, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.97 of 1.00, confidence=0.91)
+Score: 0.92 (weighted mean of 3 applicable questions)."
+release_runtime,개봉일·상영 시간,하우 투 메이크 어 킬링의 개봉일과 상영 시간은 얼마인가요?,2026-02-16에 개봉했고 상영 시간은 105분입니다.,"하우 투 메이크 어 킬링은 2026년 2월 16일에 개봉했고, 상영 시간은 105분입니다 [1].",[467905],"[""하우 투 메이크 어 킬링""]","[467905, 1402181, 1058424]","[""하우 투 메이크 어 킬링"", ""씬"", ""호프""]",Context Recall,0.9866666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=1.00)
+Score: 0.99 (weighted mean of 3 applicable questions)."
+release_runtime,개봉일·상영 시간,하우 투 메이크 어 킬링의 개봉일과 상영 시간은 얼마인가요?,2026-02-16에 개봉했고 상영 시간은 105분입니다.,"하우 투 메이크 어 킬링은 2026년 2월 16일에 개봉했고, 상영 시간은 105분입니다 [1].",[467905],"[""하우 투 메이크 어 킬링""]","[467905, 1402181, 1058424]","[""하우 투 메이크 어 킬링"", ""씬"", ""호프""]",Context Relevancy,0.21,False,"Decided by jev (TypeSafe AI), minimum confidence 0.52.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> clearly fails (P(yes)=0.11, confidence=0.78, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> likely fails (P(yes)=0.24, confidence=0.52)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.38 of 1.00, confidence=0.86)
+Score: 0.21 (weighted mean of 3 applicable questions)."
+release_runtime,개봉일·상영 시간,하우 투 메이크 어 킬링의 개봉일과 상영 시간은 얼마인가요?,2026-02-16에 개봉했고 상영 시간은 105분입니다.,"하우 투 메이크 어 킬링은 2026년 2월 16일에 개봉했고, 상영 시간은 105분입니다 [1].",[467905],"[""하우 투 메이크 어 킬링""]","[467905, 1402181, 1058424]","[""하우 투 메이크 어 킬링"", ""씬"", ""호프""]",Faithfulness,0.9633333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.91.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.96, confidence=0.92, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.96, confidence=0.92)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.97 of 1.00, confidence=0.91)
+Score: 0.96 (weighted mean of 3 applicable questions)."
+release_runtime,개봉일·상영 시간,오크 스트리트의 마지막 날의 개봉일과 상영 시간은 얼마인가요?,2026-08-12에 개봉했고 상영 시간은 100분입니다.,"오크 스트리트의 마지막 날의 개봉일은 2026-08-12이고, 상영 시간은 100분입니다 [1].",[1101383],"[""오크 스트리트의 마지막 날""]","[1101383, 1153576, 1458300]","[""오크 스트리트의 마지막 날"", ""스트리트 파이터"", ""모스키토 볼: 전장의 마지막 터치다운""]",Answer Correctness,0.94,True,"Decided by jev (TypeSafe AI), minimum confidence 0.88.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.94, confidence=0.88)
+Score: 0.94 (weighted mean of 1 applicable question)."
+release_runtime,개봉일·상영 시간,오크 스트리트의 마지막 날의 개봉일과 상영 시간은 얼마인가요?,2026-08-12에 개봉했고 상영 시간은 100분입니다.,"오크 스트리트의 마지막 날의 개봉일은 2026-08-12이고, 상영 시간은 100분입니다 [1].",[1101383],"[""오크 스트리트의 마지막 날""]","[1101383, 1153576, 1458300]","[""오크 스트리트의 마지막 날"", ""스트리트 파이터"", ""모스키토 볼: 전장의 마지막 터치다운""]",Answer Relevancy,0.9458333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.82.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> clearly holds (P(yes)=0.91, confidence=0.82, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.98 of 1.00, confidence=0.95)
+Score: 0.95 (weighted mean of 3 applicable questions)."
+release_runtime,개봉일·상영 시간,오크 스트리트의 마지막 날의 개봉일과 상영 시간은 얼마인가요?,2026-08-12에 개봉했고 상영 시간은 100분입니다.,"오크 스트리트의 마지막 날의 개봉일은 2026-08-12이고, 상영 시간은 100분입니다 [1].",[1101383],"[""오크 스트리트의 마지막 날""]","[1101383, 1153576, 1458300]","[""오크 스트리트의 마지막 날"", ""스트리트 파이터"", ""모스키토 볼: 전장의 마지막 터치다운""]",Context Precision,0.9308333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.78.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.89, confidence=0.78, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.95 of 1.00, confidence=0.86)
+Score: 0.93 (weighted mean of 3 applicable questions)."
+release_runtime,개봉일·상영 시간,오크 스트리트의 마지막 날의 개봉일과 상영 시간은 얼마인가요?,2026-08-12에 개봉했고 상영 시간은 100분입니다.,"오크 스트리트의 마지막 날의 개봉일은 2026-08-12이고, 상영 시간은 100분입니다 [1].",[1101383],"[""오크 스트리트의 마지막 날""]","[1101383, 1153576, 1458300]","[""오크 스트리트의 마지막 날"", ""스트리트 파이터"", ""모스키토 볼: 전장의 마지막 터치다운""]",Context Recall,0.9866666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=1.00)
+Score: 0.99 (weighted mean of 3 applicable questions)."
+release_runtime,개봉일·상영 시간,오크 스트리트의 마지막 날의 개봉일과 상영 시간은 얼마인가요?,2026-08-12에 개봉했고 상영 시간은 100분입니다.,"오크 스트리트의 마지막 날의 개봉일은 2026-08-12이고, 상영 시간은 100분입니다 [1].",[1101383],"[""오크 스트리트의 마지막 날""]","[1101383, 1153576, 1458300]","[""오크 스트리트의 마지막 날"", ""스트리트 파이터"", ""모스키토 볼: 전장의 마지막 터치다운""]",Context Relevancy,0.19333333333333333,False,"Decided by jev (TypeSafe AI), minimum confidence 0.70.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> clearly fails (P(yes)=0.13, confidence=0.74, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> likely fails (P(yes)=0.15, confidence=0.70)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.36 of 1.00, confidence=0.91)
+Score: 0.19 (weighted mean of 3 applicable questions)."
+release_runtime,개봉일·상영 시간,오크 스트리트의 마지막 날의 개봉일과 상영 시간은 얼마인가요?,2026-08-12에 개봉했고 상영 시간은 100분입니다.,"오크 스트리트의 마지막 날의 개봉일은 2026-08-12이고, 상영 시간은 100분입니다 [1].",[1101383],"[""오크 스트리트의 마지막 날""]","[1101383, 1153576, 1458300]","[""오크 스트리트의 마지막 날"", ""스트리트 파이터"", ""모스키토 볼: 전장의 마지막 터치다운""]",Faithfulness,0.9758333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.94.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.97, confidence=0.94, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.99 of 1.00, confidence=0.98)
+Score: 0.98 (weighted mean of 3 applicable questions)."
+release_runtime,개봉일·상영 시간,퓨리어스의 개봉일과 상영 시간은 얼마인가요?,2026-06-10에 개봉했고 상영 시간은 114분입니다.,"퓨리어스의 개봉일은 2026년 6월 10일이고, 상영 시간은 114분입니다 [1].",[1280738],"[""퓨리어스""]","[1280738, 1401459, 1315772]","[""퓨리어스"", ""피오르"", ""미니언즈 & 몬스터즈""]",Answer Correctness,0.91,True,"Decided by jev (TypeSafe AI), minimum confidence 0.82.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.91, confidence=0.82)
+Score: 0.91 (weighted mean of 1 applicable question)."
+release_runtime,개봉일·상영 시간,퓨리어스의 개봉일과 상영 시간은 얼마인가요?,2026-06-10에 개봉했고 상영 시간은 114분입니다.,"퓨리어스의 개봉일은 2026년 6월 10일이고, 상영 시간은 114분입니다 [1].",[1280738],"[""퓨리어스""]","[1280738, 1401459, 1315772]","[""퓨리어스"", ""피오르"", ""미니언즈 & 몬스터즈""]",Answer Relevancy,0.9516666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.84.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> clearly holds (P(yes)=0.92, confidence=0.84, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.97)
+Score: 0.95 (weighted mean of 3 applicable questions)."
+release_runtime,개봉일·상영 시간,퓨리어스의 개봉일과 상영 시간은 얼마인가요?,2026-06-10에 개봉했고 상영 시간은 114분입니다.,"퓨리어스의 개봉일은 2026년 6월 10일이고, 상영 시간은 114분입니다 [1].",[1280738],"[""퓨리어스""]","[1280738, 1401459, 1315772]","[""퓨리어스"", ""피오르"", ""미니언즈 & 몬스터즈""]",Context Precision,0.92,True,"Decided by jev (TypeSafe AI), minimum confidence 0.72.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.86, confidence=0.72, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.97 of 1.00, confidence=0.90)
+Score: 0.92 (weighted mean of 3 applicable questions)."
+release_runtime,개봉일·상영 시간,퓨리어스의 개봉일과 상영 시간은 얼마인가요?,2026-06-10에 개봉했고 상영 시간은 114분입니다.,"퓨리어스의 개봉일은 2026년 6월 10일이고, 상영 시간은 114분입니다 [1].",[1280738],"[""퓨리어스""]","[1280738, 1401459, 1315772]","[""퓨리어스"", ""피오르"", ""미니언즈 & 몬스터즈""]",Context Recall,0.9875,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=1.00)
+Score: 0.99 (weighted mean of 3 applicable questions)."
+release_runtime,개봉일·상영 시간,퓨리어스의 개봉일과 상영 시간은 얼마인가요?,2026-06-10에 개봉했고 상영 시간은 114분입니다.,"퓨리어스의 개봉일은 2026년 6월 10일이고, 상영 시간은 114분입니다 [1].",[1280738],"[""퓨리어스""]","[1280738, 1401459, 1315772]","[""퓨리어스"", ""피오르"", ""미니언즈 & 몬스터즈""]",Context Relevancy,0.19833333333333333,False,"Decided by jev (TypeSafe AI), minimum confidence 0.66.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> clearly fails (P(yes)=0.13, confidence=0.74, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> likely fails (P(yes)=0.17, confidence=0.66)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.36 of 1.00, confidence=0.91)
+Score: 0.20 (weighted mean of 3 applicable questions)."
+release_runtime,개봉일·상영 시간,퓨리어스의 개봉일과 상영 시간은 얼마인가요?,2026-06-10에 개봉했고 상영 시간은 114분입니다.,"퓨리어스의 개봉일은 2026년 6월 10일이고, 상영 시간은 114분입니다 [1].",[1280738],"[""퓨리어스""]","[1280738, 1401459, 1315772]","[""퓨리어스"", ""피오르"", ""미니언즈 & 몬스터즈""]",Faithfulness,0.9591666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.90.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.95, confidence=0.90, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.97 of 1.00, confidence=0.91)
+Score: 0.96 (weighted mean of 3 applicable questions)."
+release_runtime,개봉일·상영 시간,고질라 마이너스 제로의 상영 시간은 몇 분인가요?,135분입니다.,고질라 마이너스 제로의 상영 시간은 135분입니다[1].,[1381071],"[""고질라 마이너스 제로""]","[1381071, 1483525, 1588626]","[""고질라 마이너스 제로"", ""가능한 사랑"", ""크리스마스에 홀리다""]",Answer Correctness,0.9,True,"Decided by jev (TypeSafe AI), minimum confidence 0.80.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.90, confidence=0.80)
+Score: 0.90 (weighted mean of 1 applicable question)."
+release_runtime,개봉일·상영 시간,고질라 마이너스 제로의 상영 시간은 몇 분인가요?,135분입니다.,고질라 마이너스 제로의 상영 시간은 135분입니다[1].,[1381071],"[""고질라 마이너스 제로""]","[1381071, 1483525, 1588626]","[""고질라 마이너스 제로"", ""가능한 사랑"", ""크리스마스에 홀리다""]",Answer Relevancy,0.8916666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.66.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> likely holds (P(yes)=0.83, confidence=0.66, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.93 of 1.00, confidence=0.79)
+Score: 0.89 (weighted mean of 3 applicable questions)."
+release_runtime,개봉일·상영 시간,고질라 마이너스 제로의 상영 시간은 몇 분인가요?,135분입니다.,고질라 마이너스 제로의 상영 시간은 135분입니다[1].,[1381071],"[""고질라 마이너스 제로""]","[1381071, 1483525, 1588626]","[""고질라 마이너스 제로"", ""가능한 사랑"", ""크리스마스에 홀리다""]",Context Precision,0.91,True,"Decided by jev (TypeSafe AI), minimum confidence 0.68.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> likely holds (P(yes)=0.84, confidence=0.68, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.97 of 1.00, confidence=0.90)
+Score: 0.91 (weighted mean of 3 applicable questions)."
+release_runtime,개봉일·상영 시간,고질라 마이너스 제로의 상영 시간은 몇 분인가요?,135분입니다.,고질라 마이너스 제로의 상영 시간은 135분입니다[1].,[1381071],"[""고질라 마이너스 제로""]","[1381071, 1483525, 1588626]","[""고질라 마이너스 제로"", ""가능한 사랑"", ""크리스마스에 홀리다""]",Context Recall,0.9841666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=0.99)
+Score: 0.98 (weighted mean of 3 applicable questions)."
+release_runtime,개봉일·상영 시간,고질라 마이너스 제로의 상영 시간은 몇 분인가요?,135분입니다.,고질라 마이너스 제로의 상영 시간은 135분입니다[1].,[1381071],"[""고질라 마이너스 제로""]","[1381071, 1483525, 1588626]","[""고질라 마이너스 제로"", ""가능한 사랑"", ""크리스마스에 홀리다""]",Context Relevancy,0.23166666666666666,False,"Decided by jev (TypeSafe AI), minimum confidence 0.42.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> clearly fails (P(yes)=0.13, confidence=0.74, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> likely fails (P(yes)=0.29, confidence=0.42)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.38 of 1.00, confidence=0.85)
+Score: 0.23 (weighted mean of 3 applicable questions)."
+release_runtime,개봉일·상영 시간,고질라 마이너스 제로의 상영 시간은 몇 분인가요?,135분입니다.,고질라 마이너스 제로의 상영 시간은 135분입니다[1].,[1381071],"[""고질라 마이너스 제로""]","[1381071, 1483525, 1588626]","[""고질라 마이너스 제로"", ""가능한 사랑"", ""크리스마스에 홀리다""]",Faithfulness,0.8733333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.64.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> likely holds (P(yes)=0.82, confidence=0.64, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.91, confidence=0.82)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.94 of 1.00, confidence=0.84)
+Score: 0.87 (weighted mean of 3 applicable questions)."
+release_runtime,개봉일·상영 시간,오메가의 개봉일과 상영 시간은 얼마인가요?,2026-10-29에 개봉했고 상영 시간은 85분입니다.,"오메가의 개봉일은 2026년 10월 29일이고, 상영 시간은 85분입니다[1].",[1796104],"[""오메가""]","[1796104, 1765072, 1368337]","[""오메가"", ""유 캔 씨 에브리씽"", ""오디세이""]",Answer Correctness,0.95,True,"Decided by jev (TypeSafe AI), minimum confidence 0.90.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.95, confidence=0.90)
+Score: 0.95 (weighted mean of 1 applicable question)."
+release_runtime,개봉일·상영 시간,오메가의 개봉일과 상영 시간은 얼마인가요?,2026-10-29에 개봉했고 상영 시간은 85분입니다.,"오메가의 개봉일은 2026년 10월 29일이고, 상영 시간은 85분입니다[1].",[1796104],"[""오메가""]","[1796104, 1765072, 1368337]","[""오메가"", ""유 캔 씨 에브리씽"", ""오디세이""]",Answer Relevancy,0.9450000000000001,True,"Decided by jev (TypeSafe AI), minimum confidence 0.82.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> clearly holds (P(yes)=0.91, confidence=0.82, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.98 of 1.00, confidence=0.95)
+Score: 0.95 (weighted mean of 3 applicable questions)."
+release_runtime,개봉일·상영 시간,오메가의 개봉일과 상영 시간은 얼마인가요?,2026-10-29에 개봉했고 상영 시간은 85분입니다.,"오메가의 개봉일은 2026년 10월 29일이고, 상영 시간은 85분입니다[1].",[1796104],"[""오메가""]","[1796104, 1765072, 1368337]","[""오메가"", ""유 캔 씨 에브리씽"", ""오디세이""]",Context Precision,0.93,True,"Decided by jev (TypeSafe AI), minimum confidence 0.78.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.89, confidence=0.78, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.95 of 1.00, confidence=0.85)
+Score: 0.93 (weighted mean of 3 applicable questions)."
+release_runtime,개봉일·상영 시간,오메가의 개봉일과 상영 시간은 얼마인가요?,2026-10-29에 개봉했고 상영 시간은 85분입니다.,"오메가의 개봉일은 2026년 10월 29일이고, 상영 시간은 85분입니다[1].",[1796104],"[""오메가""]","[1796104, 1765072, 1368337]","[""오메가"", ""유 캔 씨 에브리씽"", ""오디세이""]",Context Recall,0.9841666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=1.00)
+Score: 0.98 (weighted mean of 3 applicable questions)."
+release_runtime,개봉일·상영 시간,오메가의 개봉일과 상영 시간은 얼마인가요?,2026-10-29에 개봉했고 상영 시간은 85분입니다.,"오메가의 개봉일은 2026년 10월 29일이고, 상영 시간은 85분입니다[1].",[1796104],"[""오메가""]","[1796104, 1765072, 1368337]","[""오메가"", ""유 캔 씨 에브리씽"", ""오디세이""]",Context Relevancy,0.1675,False,"Decided by jev (TypeSafe AI), minimum confidence 0.78.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> clearly fails (P(yes)=0.11, confidence=0.78, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> clearly fails (P(yes)=0.08, confidence=0.84)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.37 of 1.00, confidence=0.88)
+Score: 0.17 (weighted mean of 3 applicable questions)."
+release_runtime,개봉일·상영 시간,오메가의 개봉일과 상영 시간은 얼마인가요?,2026-10-29에 개봉했고 상영 시간은 85분입니다.,"오메가의 개봉일은 2026년 10월 29일이고, 상영 시간은 85분입니다[1].",[1796104],"[""오메가""]","[1796104, 1765072, 1368337]","[""오메가"", ""유 캔 씨 에브리씽"", ""오디세이""]",Faithfulness,0.955,True,"Decided by jev (TypeSafe AI), minimum confidence 0.87.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.95, confidence=0.90, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.96, confidence=0.92)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.96 of 1.00, confidence=0.87)
+Score: 0.95 (weighted mean of 3 applicable questions)."
+ratings,평점,하우 투 메이크 어 킬링의 평점과 평점 참여 수는 얼마인가요?,"평점은 6.837이고, 928명이 참여했습니다.","하우 투 메이크 어 킬링의 평점은 6.837이며, 928명이 참여했습니다[1].",[467905],"[""하우 투 메이크 어 킬링""]","[467905, 1300968, 1375441]","[""하우 투 메이크 어 킬링"", ""헝거게임 50번째 추첨의 날"", ""프라임타임""]",Answer Correctness,0.9,True,"Decided by jev (TypeSafe AI), minimum confidence 0.80.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.90, confidence=0.80)
+Score: 0.90 (weighted mean of 1 applicable question)."
+ratings,평점,하우 투 메이크 어 킬링의 평점과 평점 참여 수는 얼마인가요?,"평점은 6.837이고, 928명이 참여했습니다.","하우 투 메이크 어 킬링의 평점은 6.837이며, 928명이 참여했습니다[1].",[467905],"[""하우 투 메이크 어 킬링""]","[467905, 1300968, 1375441]","[""하우 투 메이크 어 킬링"", ""헝거게임 50번째 추첨의 날"", ""프라임타임""]",Answer Relevancy,0.9325,True,"Decided by jev (TypeSafe AI), minimum confidence 0.76.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> clearly holds (P(yes)=0.88, confidence=0.76, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.98)
+Score: 0.93 (weighted mean of 3 applicable questions)."
+ratings,평점,하우 투 메이크 어 킬링의 평점과 평점 참여 수는 얼마인가요?,"평점은 6.837이고, 928명이 참여했습니다.","하우 투 메이크 어 킬링의 평점은 6.837이며, 928명이 참여했습니다[1].",[467905],"[""하우 투 메이크 어 킬링""]","[467905, 1300968, 1375441]","[""하우 투 메이크 어 킬링"", ""헝거게임 50번째 추첨의 날"", ""프라임타임""]",Context Precision,0.9258333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.77.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.90, confidence=0.80, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.92 of 1.00, confidence=0.77)
+Score: 0.93 (weighted mean of 3 applicable questions)."
+ratings,평점,하우 투 메이크 어 킬링의 평점과 평점 참여 수는 얼마인가요?,"평점은 6.837이고, 928명이 참여했습니다.","하우 투 메이크 어 킬링의 평점은 6.837이며, 928명이 참여했습니다[1].",[467905],"[""하우 투 메이크 어 킬링""]","[467905, 1300968, 1375441]","[""하우 투 메이크 어 킬링"", ""헝거게임 50번째 추첨의 날"", ""프라임타임""]",Context Recall,0.9841666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=1.00)
+Score: 0.98 (weighted mean of 3 applicable questions)."
+ratings,평점,하우 투 메이크 어 킬링의 평점과 평점 참여 수는 얼마인가요?,"평점은 6.837이고, 928명이 참여했습니다.","하우 투 메이크 어 킬링의 평점은 6.837이며, 928명이 참여했습니다[1].",[467905],"[""하우 투 메이크 어 킬링""]","[467905, 1300968, 1375441]","[""하우 투 메이크 어 킬링"", ""헝거게임 50번째 추첨의 날"", ""프라임타임""]",Context Relevancy,0.21333333333333332,False,"Decided by jev (TypeSafe AI), minimum confidence 0.48.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> clearly fails (P(yes)=0.12, confidence=0.76, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> likely fails (P(yes)=0.26, confidence=0.48)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.35 of 1.00, confidence=0.94)
+Score: 0.21 (weighted mean of 3 applicable questions)."
+ratings,평점,하우 투 메이크 어 킬링의 평점과 평점 참여 수는 얼마인가요?,"평점은 6.837이고, 928명이 참여했습니다.","하우 투 메이크 어 킬링의 평점은 6.837이며, 928명이 참여했습니다[1].",[467905],"[""하우 투 메이크 어 킬링""]","[467905, 1300968, 1375441]","[""하우 투 메이크 어 킬링"", ""헝거게임 50번째 추첨의 날"", ""프라임타임""]",Faithfulness,0.9208333333333334,True,"Decided by jev (TypeSafe AI), minimum confidence 0.80.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.90, confidence=0.80, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.92, confidence=0.84)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.96 of 1.00, confidence=0.90)
+Score: 0.92 (weighted mean of 3 applicable questions)."
+ratings,평점,오크 스트리트의 마지막 날의 평점과 평점 참여 수는 얼마인가요?,"평점은 6.949이고, 2754명이 참여했습니다.","오크 스트리트의 마지막 날의 평점은 6.949이고, 2754명이 참여했습니다 [1].",[1101383],"[""오크 스트리트의 마지막 날""]","[1101383, 1153576, 1458300]","[""오크 스트리트의 마지막 날"", ""스트리트 파이터"", ""모스키토 볼: 전장의 마지막 터치다운""]",Answer Correctness,0.87,True,"Decided by jev (TypeSafe AI), minimum confidence 0.74.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.87, confidence=0.74)
+Score: 0.87 (weighted mean of 1 applicable question)."
+ratings,평점,오크 스트리트의 마지막 날의 평점과 평점 참여 수는 얼마인가요?,"평점은 6.949이고, 2754명이 참여했습니다.","오크 스트리트의 마지막 날의 평점은 6.949이고, 2754명이 참여했습니다 [1].",[1101383],"[""오크 스트리트의 마지막 날""]","[1101383, 1153576, 1458300]","[""오크 스트리트의 마지막 날"", ""스트리트 파이터"", ""모스키토 볼: 전장의 마지막 터치다운""]",Answer Relevancy,0.9408333333333334,True,"Decided by jev (TypeSafe AI), minimum confidence 0.80.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> clearly holds (P(yes)=0.90, confidence=0.80, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.98 of 1.00, confidence=0.96)
+Score: 0.94 (weighted mean of 3 applicable questions)."
+ratings,평점,오크 스트리트의 마지막 날의 평점과 평점 참여 수는 얼마인가요?,"평점은 6.949이고, 2754명이 참여했습니다.","오크 스트리트의 마지막 날의 평점은 6.949이고, 2754명이 참여했습니다 [1].",[1101383],"[""오크 스트리트의 마지막 날""]","[1101383, 1153576, 1458300]","[""오크 스트리트의 마지막 날"", ""스트리트 파이터"", ""모스키토 볼: 전장의 마지막 터치다운""]",Context Precision,0.9016666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.70.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.85, confidence=0.70, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.92 of 1.00, confidence=0.76)
+Score: 0.90 (weighted mean of 3 applicable questions)."
+ratings,평점,오크 스트리트의 마지막 날의 평점과 평점 참여 수는 얼마인가요?,"평점은 6.949이고, 2754명이 참여했습니다.","오크 스트리트의 마지막 날의 평점은 6.949이고, 2754명이 참여했습니다 [1].",[1101383],"[""오크 스트리트의 마지막 날""]","[1101383, 1153576, 1458300]","[""오크 스트리트의 마지막 날"", ""스트리트 파이터"", ""모스키토 볼: 전장의 마지막 터치다운""]",Context Recall,0.9866666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=1.00)
+Score: 0.99 (weighted mean of 3 applicable questions)."
+ratings,평점,오크 스트리트의 마지막 날의 평점과 평점 참여 수는 얼마인가요?,"평점은 6.949이고, 2754명이 참여했습니다.","오크 스트리트의 마지막 날의 평점은 6.949이고, 2754명이 참여했습니다 [1].",[1101383],"[""오크 스트리트의 마지막 날""]","[1101383, 1153576, 1458300]","[""오크 스트리트의 마지막 날"", ""스트리트 파이터"", ""모스키토 볼: 전장의 마지막 터치다운""]",Context Relevancy,0.20166666666666666,False,"Decided by jev (TypeSafe AI), minimum confidence 0.60.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> clearly fails (P(yes)=0.12, confidence=0.76, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> likely fails (P(yes)=0.20, confidence=0.60)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.37 of 1.00, confidence=0.90)
+Score: 0.20 (weighted mean of 3 applicable questions)."
+ratings,평점,오크 스트리트의 마지막 날의 평점과 평점 참여 수는 얼마인가요?,"평점은 6.949이고, 2754명이 참여했습니다.","오크 스트리트의 마지막 날의 평점은 6.949이고, 2754명이 참여했습니다 [1].",[1101383],"[""오크 스트리트의 마지막 날""]","[1101383, 1153576, 1458300]","[""오크 스트리트의 마지막 날"", ""스트리트 파이터"", ""모스키토 볼: 전장의 마지막 터치다운""]",Faithfulness,0.9666666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.92.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.96, confidence=0.92, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.98 of 1.00, confidence=0.92)
+Score: 0.97 (weighted mean of 3 applicable questions)."
+ratings,평점,퓨리어스의 평점과 평점 참여 수는 얼마인가요?,"평점은 8.186이고, 940명이 참여했습니다.","퓨리어스의 평점은 8.186이고, 평점 참여 수는 940명입니다 [1].",[1280738],"[""퓨리어스""]","[1280738, 1401459, 1375441]","[""퓨리어스"", ""피오르"", ""프라임타임""]",Answer Correctness,0.92,True,"Decided by jev (TypeSafe AI), minimum confidence 0.84.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.92, confidence=0.84)
+Score: 0.92 (weighted mean of 1 applicable question)."
+ratings,평점,퓨리어스의 평점과 평점 참여 수는 얼마인가요?,"평점은 8.186이고, 940명이 참여했습니다.","퓨리어스의 평점은 8.186이고, 평점 참여 수는 940명입니다 [1].",[1280738],"[""퓨리어스""]","[1280738, 1401459, 1375441]","[""퓨리어스"", ""피오르"", ""프라임타임""]",Answer Relevancy,0.9608333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.88.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> clearly holds (P(yes)=0.94, confidence=0.88, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.98 of 1.00, confidence=0.96)
+Score: 0.96 (weighted mean of 3 applicable questions)."
+ratings,평점,퓨리어스의 평점과 평점 참여 수는 얼마인가요?,"평점은 8.186이고, 940명이 참여했습니다.","퓨리어스의 평점은 8.186이고, 평점 참여 수는 940명입니다 [1].",[1280738],"[""퓨리어스""]","[1280738, 1401459, 1375441]","[""퓨리어스"", ""피오르"", ""프라임타임""]",Context Precision,0.9400000000000001,True,"Decided by jev (TypeSafe AI), minimum confidence 0.80.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.90, confidence=0.80, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.97 of 1.00, confidence=0.91)
+Score: 0.94 (weighted mean of 3 applicable questions)."
+ratings,평점,퓨리어스의 평점과 평점 참여 수는 얼마인가요?,"평점은 8.186이고, 940명이 참여했습니다.","퓨리어스의 평점은 8.186이고, 평점 참여 수는 940명입니다 [1].",[1280738],"[""퓨리어스""]","[1280738, 1401459, 1375441]","[""퓨리어스"", ""피오르"", ""프라임타임""]",Context Recall,0.9875,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=1.00)
+Score: 0.99 (weighted mean of 3 applicable questions)."
+ratings,평점,퓨리어스의 평점과 평점 참여 수는 얼마인가요?,"평점은 8.186이고, 940명이 참여했습니다.","퓨리어스의 평점은 8.186이고, 평점 참여 수는 940명입니다 [1].",[1280738],"[""퓨리어스""]","[1280738, 1401459, 1375441]","[""퓨리어스"", ""피오르"", ""프라임타임""]",Context Relevancy,0.21666666666666667,False,"Decided by jev (TypeSafe AI), minimum confidence 0.46.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> clearly fails (P(yes)=0.12, confidence=0.76, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> likely fails (P(yes)=0.27, confidence=0.46)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.36 of 1.00, confidence=0.91)
+Score: 0.22 (weighted mean of 3 applicable questions)."
+ratings,평점,퓨리어스의 평점과 평점 참여 수는 얼마인가요?,"평점은 8.186이고, 940명이 참여했습니다.","퓨리어스의 평점은 8.186이고, 평점 참여 수는 940명입니다 [1].",[1280738],"[""퓨리어스""]","[1280738, 1401459, 1375441]","[""퓨리어스"", ""피오르"", ""프라임타임""]",Faithfulness,0.9658333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.91.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.96, confidence=0.92, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.97 of 1.00, confidence=0.91)
+Score: 0.97 (weighted mean of 3 applicable questions)."
+ratings,평점,고질라 마이너스 제로의 평점과 평점 참여 수는 얼마인가요?,"평점은 7.607이고, 365명이 참여했습니다.","고질라 마이너스 제로의 평점은 7.607이며, 365명이 참여했습니다[1].",[1381071],"[""고질라 마이너스 제로""]","[1381071, 1300968, 1483525]","[""고질라 마이너스 제로"", ""헝거게임 50번째 추첨의 날"", ""가능한 사랑""]",Answer Correctness,0.87,True,"Decided by jev (TypeSafe AI), minimum confidence 0.74.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.87, confidence=0.74)
+Score: 0.87 (weighted mean of 1 applicable question)."
+ratings,평점,고질라 마이너스 제로의 평점과 평점 참여 수는 얼마인가요?,"평점은 7.607이고, 365명이 참여했습니다.","고질라 마이너스 제로의 평점은 7.607이며, 365명이 참여했습니다[1].",[1381071],"[""고질라 마이너스 제로""]","[1381071, 1300968, 1483525]","[""고질라 마이너스 제로"", ""헝거게임 50번째 추첨의 날"", ""가능한 사랑""]",Answer Relevancy,0.9216666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.72.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> clearly holds (P(yes)=0.86, confidence=0.72, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.97)
+Score: 0.92 (weighted mean of 3 applicable questions)."
+ratings,평점,고질라 마이너스 제로의 평점과 평점 참여 수는 얼마인가요?,"평점은 7.607이고, 365명이 참여했습니다.","고질라 마이너스 제로의 평점은 7.607이며, 365명이 참여했습니다[1].",[1381071],"[""고질라 마이너스 제로""]","[1381071, 1300968, 1483525]","[""고질라 마이너스 제로"", ""헝거게임 50번째 추첨의 날"", ""가능한 사랑""]",Context Precision,0.9241666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.74.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.87, confidence=0.74, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.97 of 1.00, confidence=0.91)
+Score: 0.92 (weighted mean of 3 applicable questions)."
+ratings,평점,고질라 마이너스 제로의 평점과 평점 참여 수는 얼마인가요?,"평점은 7.607이고, 365명이 참여했습니다.","고질라 마이너스 제로의 평점은 7.607이며, 365명이 참여했습니다[1].",[1381071],"[""고질라 마이너스 제로""]","[1381071, 1300968, 1483525]","[""고질라 마이너스 제로"", ""헝거게임 50번째 추첨의 날"", ""가능한 사랑""]",Context Recall,0.9824999999999999,True,"Decided by jev (TypeSafe AI), minimum confidence 0.94.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.97, confidence=0.94, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=1.00)
+Score: 0.98 (weighted mean of 3 applicable questions)."
+ratings,평점,고질라 마이너스 제로의 평점과 평점 참여 수는 얼마인가요?,"평점은 7.607이고, 365명이 참여했습니다.","고질라 마이너스 제로의 평점은 7.607이며, 365명이 참여했습니다[1].",[1381071],"[""고질라 마이너스 제로""]","[1381071, 1300968, 1483525]","[""고질라 마이너스 제로"", ""헝거게임 50번째 추첨의 날"", ""가능한 사랑""]",Context Relevancy,0.20750000000000002,False,"Decided by jev (TypeSafe AI), minimum confidence 0.52.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> clearly fails (P(yes)=0.11, confidence=0.78, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> likely fails (P(yes)=0.24, confidence=0.52)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.37 of 1.00, confidence=0.89)
+Score: 0.21 (weighted mean of 3 applicable questions)."
+ratings,평점,고질라 마이너스 제로의 평점과 평점 참여 수는 얼마인가요?,"평점은 7.607이고, 365명이 참여했습니다.","고질라 마이너스 제로의 평점은 7.607이며, 365명이 참여했습니다[1].",[1381071],"[""고질라 마이너스 제로""]","[1381071, 1300968, 1483525]","[""고질라 마이너스 제로"", ""헝거게임 50번째 추첨의 날"", ""가능한 사랑""]",Faithfulness,0.92,True,"Decided by jev (TypeSafe AI), minimum confidence 0.78.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.89, confidence=0.78, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.93, confidence=0.86)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.97 of 1.00, confidence=0.91)
+Score: 0.92 (weighted mean of 3 applicable questions)."
+ratings,평점,오메가의 평점과 평점 참여 수는 얼마인가요?,"평점은 5.9이고, 17명이 참여했습니다.","오메가의 평점은 5.9이며, 17명이 참여했습니다 [1].",[1796104],"[""오메가""]","[1796104, 1300968, 1452168]","[""오메가"", ""헝거게임 50번째 추첨의 날"", ""베헤모스!""]",Answer Correctness,0.89,True,"Decided by jev (TypeSafe AI), minimum confidence 0.78.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.89, confidence=0.78)
+Score: 0.89 (weighted mean of 1 applicable question)."
+ratings,평점,오메가의 평점과 평점 참여 수는 얼마인가요?,"평점은 5.9이고, 17명이 참여했습니다.","오메가의 평점은 5.9이며, 17명이 참여했습니다 [1].",[1796104],"[""오메가""]","[1796104, 1300968, 1452168]","[""오메가"", ""헝거게임 50번째 추첨의 날"", ""베헤모스!""]",Answer Relevancy,0.9375,True,"Decided by jev (TypeSafe AI), minimum confidence 0.78.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> clearly holds (P(yes)=0.89, confidence=0.78, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.97)
+Score: 0.94 (weighted mean of 3 applicable questions)."
+ratings,평점,오메가의 평점과 평점 참여 수는 얼마인가요?,"평점은 5.9이고, 17명이 참여했습니다.","오메가의 평점은 5.9이며, 17명이 참여했습니다 [1].",[1796104],"[""오메가""]","[1796104, 1300968, 1452168]","[""오메가"", ""헝거게임 50번째 추첨의 날"", ""베헤모스!""]",Context Precision,0.92,True,"Decided by jev (TypeSafe AI), minimum confidence 0.74.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.87, confidence=0.74, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.95 of 1.00, confidence=0.85)
+Score: 0.92 (weighted mean of 3 applicable questions)."
+ratings,평점,오메가의 평점과 평점 참여 수는 얼마인가요?,"평점은 5.9이고, 17명이 참여했습니다.","오메가의 평점은 5.9이며, 17명이 참여했습니다 [1].",[1796104],"[""오메가""]","[1796104, 1300968, 1452168]","[""오메가"", ""헝거게임 50번째 추첨의 날"", ""베헤모스!""]",Context Recall,0.9866666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=1.00)
+Score: 0.99 (weighted mean of 3 applicable questions)."
+ratings,평점,오메가의 평점과 평점 참여 수는 얼마인가요?,"평점은 5.9이고, 17명이 참여했습니다.","오메가의 평점은 5.9이며, 17명이 참여했습니다 [1].",[1796104],"[""오메가""]","[1796104, 1300968, 1452168]","[""오메가"", ""헝거게임 50번째 추첨의 날"", ""베헤모스!""]",Context Relevancy,0.1875,False,"Decided by jev (TypeSafe AI), minimum confidence 0.66.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> clearly fails (P(yes)=0.11, confidence=0.78, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> likely fails (P(yes)=0.17, confidence=0.66)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.36 of 1.00, confidence=0.90)
+Score: 0.19 (weighted mean of 3 applicable questions)."
+ratings,평점,오메가의 평점과 평점 참여 수는 얼마인가요?,"평점은 5.9이고, 17명이 참여했습니다.","오메가의 평점은 5.9이며, 17명이 참여했습니다 [1].",[1796104],"[""오메가""]","[1796104, 1300968, 1452168]","[""오메가"", ""헝거게임 50번째 추첨의 날"", ""베헤모스!""]",Faithfulness,0.9258333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.80.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.90, confidence=0.80, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.95, confidence=0.90)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.95 of 1.00, confidence=0.85)
+Score: 0.93 (weighted mean of 3 applicable questions)."
+comparison,영화 비교·여러 정보,하우 투 메이크 어 킬링과 프랙티컬 매직: 새로운 챕터 중 상영 시간이 더 길고 평점이 더 높은 영화는 무엇인가요?,"프랙티컬 매직: 새로운 챕터는 130분, 평점 7.137이고 하우 투 메이크 어 킬링은 105분, 평점 6.837입니다. 따라서 프랙티컬 매직: 새로운 챕터가 상영 시간은 25분 더 길고 평점은 0.300 더 높습니다.",프랙티컬 매직: 새로운 챕터가 상영 시간이 더 길고(130분 vs 105분) 평점도 더 높습니다(7.137 vs 6.837)[1][2].,"[467905, 1302904]","[""하우 투 메이크 어 킬링"", ""프랙티컬 매직: 새로운 챕터""]","[467905, 1302904, 1300968]","[""하우 투 메이크 어 킬링"", ""프랙티컬 매직: 새로운 챕터"", ""헝거게임 50번째 추첨의 날""]",Answer Correctness,0.88,True,"Decided by jev (TypeSafe AI), minimum confidence 0.76.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.88, confidence=0.76)
+Score: 0.88 (weighted mean of 1 applicable question)."
+comparison,영화 비교·여러 정보,하우 투 메이크 어 킬링과 프랙티컬 매직: 새로운 챕터 중 상영 시간이 더 길고 평점이 더 높은 영화는 무엇인가요?,"프랙티컬 매직: 새로운 챕터는 130분, 평점 7.137이고 하우 투 메이크 어 킬링은 105분, 평점 6.837입니다. 따라서 프랙티컬 매직: 새로운 챕터가 상영 시간은 25분 더 길고 평점은 0.300 더 높습니다.",프랙티컬 매직: 새로운 챕터가 상영 시간이 더 길고(130분 vs 105분) 평점도 더 높습니다(7.137 vs 6.837)[1][2].,"[467905, 1302904]","[""하우 투 메이크 어 킬링"", ""프랙티컬 매직: 새로운 챕터""]","[467905, 1302904, 1300968]","[""하우 투 메이크 어 킬링"", ""프랙티컬 매직: 새로운 챕터"", ""헝거게임 50번째 추첨의 날""]",Answer Relevancy,0.9450000000000001,True,"Decided by jev (TypeSafe AI), minimum confidence 0.82.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> clearly holds (P(yes)=0.91, confidence=0.82, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.98)
+Score: 0.95 (weighted mean of 3 applicable questions)."
+comparison,영화 비교·여러 정보,하우 투 메이크 어 킬링과 프랙티컬 매직: 새로운 챕터 중 상영 시간이 더 길고 평점이 더 높은 영화는 무엇인가요?,"프랙티컬 매직: 새로운 챕터는 130분, 평점 7.137이고 하우 투 메이크 어 킬링은 105분, 평점 6.837입니다. 따라서 프랙티컬 매직: 새로운 챕터가 상영 시간은 25분 더 길고 평점은 0.300 더 높습니다.",프랙티컬 매직: 새로운 챕터가 상영 시간이 더 길고(130분 vs 105분) 평점도 더 높습니다(7.137 vs 6.837)[1][2].,"[467905, 1302904]","[""하우 투 메이크 어 킬링"", ""프랙티컬 매직: 새로운 챕터""]","[467905, 1302904, 1300968]","[""하우 투 메이크 어 킬링"", ""프랙티컬 매직: 새로운 챕터"", ""헝거게임 50번째 추첨의 날""]",Context Precision,0.77,True,"Decided by jev (TypeSafe AI), minimum confidence 0.42.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> likely holds (P(yes)=0.71, confidence=0.42, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.96, confidence=0.92)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are mostly first"" (expected level=0.70 of 1.00, confidence=0.56)
+Score: 0.77 (weighted mean of 3 applicable questions)."
+comparison,영화 비교·여러 정보,하우 투 메이크 어 킬링과 프랙티컬 매직: 새로운 챕터 중 상영 시간이 더 길고 평점이 더 높은 영화는 무엇인가요?,"프랙티컬 매직: 새로운 챕터는 130분, 평점 7.137이고 하우 투 메이크 어 킬링은 105분, 평점 6.837입니다. 따라서 프랙티컬 매직: 새로운 챕터가 상영 시간은 25분 더 길고 평점은 0.300 더 높습니다.",프랙티컬 매직: 새로운 챕터가 상영 시간이 더 길고(130분 vs 105분) 평점도 더 높습니다(7.137 vs 6.837)[1][2].,"[467905, 1302904]","[""하우 투 메이크 어 킬링"", ""프랙티컬 매직: 새로운 챕터""]","[467905, 1302904, 1300968]","[""하우 투 메이크 어 킬링"", ""프랙티컬 매직: 새로운 챕터"", ""헝거게임 50번째 추첨의 날""]",Context Recall,0.9175,True,"Decided by jev (TypeSafe AI), minimum confidence 0.74.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.89, confidence=0.78, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=0.91 of 1.00, confidence=0.74)
+Score: 0.92 (weighted mean of 3 applicable questions)."
+comparison,영화 비교·여러 정보,하우 투 메이크 어 킬링과 프랙티컬 매직: 새로운 챕터 중 상영 시간이 더 길고 평점이 더 높은 영화는 무엇인가요?,"프랙티컬 매직: 새로운 챕터는 130분, 평점 7.137이고 하우 투 메이크 어 킬링은 105분, 평점 6.837입니다. 따라서 프랙티컬 매직: 새로운 챕터가 상영 시간은 25분 더 길고 평점은 0.300 더 높습니다.",프랙티컬 매직: 새로운 챕터가 상영 시간이 더 길고(130분 vs 105분) 평점도 더 높습니다(7.137 vs 6.837)[1][2].,"[467905, 1302904]","[""하우 투 메이크 어 킬링"", ""프랙티컬 매직: 새로운 챕터""]","[467905, 1302904, 1300968]","[""하우 투 메이크 어 킬링"", ""프랙티컬 매직: 새로운 챕터"", ""헝거게임 50번째 추첨의 날""]",Context Relevancy,0.32916666666666666,False,"Decided by jev (TypeSafe AI), minimum confidence 0.22.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> likely fails (P(yes)=0.21, confidence=0.58, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> unclear (P(yes)=0.39, confidence=0.22)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"", leaning ""Most of it"" (expected level=0.51 of 1.00, confidence=0.48)
+Score: 0.33 (weighted mean of 3 applicable questions)."
+comparison,영화 비교·여러 정보,하우 투 메이크 어 킬링과 프랙티컬 매직: 새로운 챕터 중 상영 시간이 더 길고 평점이 더 높은 영화는 무엇인가요?,"프랙티컬 매직: 새로운 챕터는 130분, 평점 7.137이고 하우 투 메이크 어 킬링은 105분, 평점 6.837입니다. 따라서 프랙티컬 매직: 새로운 챕터가 상영 시간은 25분 더 길고 평점은 0.300 더 높습니다.",프랙티컬 매직: 새로운 챕터가 상영 시간이 더 길고(130분 vs 105분) 평점도 더 높습니다(7.137 vs 6.837)[1][2].,"[467905, 1302904]","[""하우 투 메이크 어 킬링"", ""프랙티컬 매직: 새로운 챕터""]","[467905, 1302904, 1300968]","[""하우 투 메이크 어 킬링"", ""프랙티컬 매직: 새로운 챕터"", ""헝거게임 50번째 추첨의 날""]",Faithfulness,0.9258333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.80.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.91, confidence=0.82, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.95, confidence=0.90)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.93 of 1.00, confidence=0.80)
+Score: 0.93 (weighted mean of 3 applicable questions)."
+comparison,영화 비교·여러 정보,오크 스트리트의 마지막 날과 라 볼라 네그라 중 개봉일이 더 늦고 상영 시간이 더 긴 영화는 무엇인가요?,"라 볼라 네그라가 2026-09-25에 개봉해 더 늦고, 상영 시간도 159분으로 더 깁니다. 오크 스트리트의 마지막 날은 2026-08-12 개봉, 100분입니다.","라 볼라 네그라가 더 늦고 상영 시간도 더 깁니다. 개봉일은 2026-09-25로 오크 스트리트의 마지막 날(2026-08-12)보다 늦고, 상영 시간은 159분으로 100분보다 깁니다 [1][2].","[1101383, 1422041]","[""오크 스트리트의 마지막 날"", ""라 볼라 네그라""]","[1101383, 1422041, 1458300]","[""오크 스트리트의 마지막 날"", ""라 볼라 네그라"", ""모스키토 볼: 전장의 마지막 터치다운""]",Answer Correctness,0.92,True,"Decided by jev (TypeSafe AI), minimum confidence 0.84.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.92, confidence=0.84)
+Score: 0.92 (weighted mean of 1 applicable question)."
+comparison,영화 비교·여러 정보,오크 스트리트의 마지막 날과 라 볼라 네그라 중 개봉일이 더 늦고 상영 시간이 더 긴 영화는 무엇인가요?,"라 볼라 네그라가 2026-09-25에 개봉해 더 늦고, 상영 시간도 159분으로 더 깁니다. 오크 스트리트의 마지막 날은 2026-08-12 개봉, 100분입니다.","라 볼라 네그라가 더 늦고 상영 시간도 더 깁니다. 개봉일은 2026-09-25로 오크 스트리트의 마지막 날(2026-08-12)보다 늦고, 상영 시간은 159분으로 100분보다 깁니다 [1][2].","[1101383, 1422041]","[""오크 스트리트의 마지막 날"", ""라 볼라 네그라""]","[1101383, 1422041, 1458300]","[""오크 스트리트의 마지막 날"", ""라 볼라 네그라"", ""모스키토 볼: 전장의 마지막 터치다운""]",Answer Relevancy,0.9433333333333334,True,"Decided by jev (TypeSafe AI), minimum confidence 0.80.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> clearly holds (P(yes)=0.90, confidence=0.80, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.98)
+Score: 0.94 (weighted mean of 3 applicable questions)."
+comparison,영화 비교·여러 정보,오크 스트리트의 마지막 날과 라 볼라 네그라 중 개봉일이 더 늦고 상영 시간이 더 긴 영화는 무엇인가요?,"라 볼라 네그라가 2026-09-25에 개봉해 더 늦고, 상영 시간도 159분으로 더 깁니다. 오크 스트리트의 마지막 날은 2026-08-12 개봉, 100분입니다.","라 볼라 네그라가 더 늦고 상영 시간도 더 깁니다. 개봉일은 2026-09-25로 오크 스트리트의 마지막 날(2026-08-12)보다 늦고, 상영 시간은 159분으로 100분보다 깁니다 [1][2].","[1101383, 1422041]","[""오크 스트리트의 마지막 날"", ""라 볼라 네그라""]","[1101383, 1422041, 1458300]","[""오크 스트리트의 마지막 날"", ""라 볼라 네그라"", ""모스키토 볼: 전장의 마지막 터치다운""]",Context Precision,0.8333333333333334,True,"Decided by jev (TypeSafe AI), minimum confidence 0.49.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> likely holds (P(yes)=0.79, confidence=0.58, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.96, confidence=0.92)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are mostly first"", leaning ""Useful documents are all first"" (expected level=0.79 of 1.00, confidence=0.49)
+Score: 0.83 (weighted mean of 3 applicable questions)."
+comparison,영화 비교·여러 정보,오크 스트리트의 마지막 날과 라 볼라 네그라 중 개봉일이 더 늦고 상영 시간이 더 긴 영화는 무엇인가요?,"라 볼라 네그라가 2026-09-25에 개봉해 더 늦고, 상영 시간도 159분으로 더 깁니다. 오크 스트리트의 마지막 날은 2026-08-12 개봉, 100분입니다.","라 볼라 네그라가 더 늦고 상영 시간도 더 깁니다. 개봉일은 2026-09-25로 오크 스트리트의 마지막 날(2026-08-12)보다 늦고, 상영 시간은 159분으로 100분보다 깁니다 [1][2].","[1101383, 1422041]","[""오크 스트리트의 마지막 날"", ""라 볼라 네그라""]","[1101383, 1422041, 1458300]","[""오크 스트리트의 마지막 날"", ""라 볼라 네그라"", ""모스키토 볼: 전장의 마지막 터치다운""]",Context Recall,0.9808333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.94.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.97, confidence=0.94, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=0.99 of 1.00, confidence=0.99)
+Score: 0.98 (weighted mean of 3 applicable questions)."
+comparison,영화 비교·여러 정보,오크 스트리트의 마지막 날과 라 볼라 네그라 중 개봉일이 더 늦고 상영 시간이 더 긴 영화는 무엇인가요?,"라 볼라 네그라가 2026-09-25에 개봉해 더 늦고, 상영 시간도 159분으로 더 깁니다. 오크 스트리트의 마지막 날은 2026-08-12 개봉, 100분입니다.","라 볼라 네그라가 더 늦고 상영 시간도 더 깁니다. 개봉일은 2026-09-25로 오크 스트리트의 마지막 날(2026-08-12)보다 늦고, 상영 시간은 159분으로 100분보다 깁니다 [1][2].","[1101383, 1422041]","[""오크 스트리트의 마지막 날"", ""라 볼라 네그라""]","[1101383, 1422041, 1458300]","[""오크 스트리트의 마지막 날"", ""라 볼라 네그라"", ""모스키토 볼: 전장의 마지막 터치다운""]",Context Relevancy,0.4075,False,"Decided by jev (TypeSafe AI), minimum confidence 0.06.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> likely fails (P(yes)=0.31, confidence=0.38, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> unclear (P(yes)=0.47, confidence=0.06)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Most of it"", leaning ""Less than half"" (expected level=0.54 of 1.00, confidence=0.54)
+Score: 0.41 (weighted mean of 3 applicable questions)."
+comparison,영화 비교·여러 정보,오크 스트리트의 마지막 날과 라 볼라 네그라 중 개봉일이 더 늦고 상영 시간이 더 긴 영화는 무엇인가요?,"라 볼라 네그라가 2026-09-25에 개봉해 더 늦고, 상영 시간도 159분으로 더 깁니다. 오크 스트리트의 마지막 날은 2026-08-12 개봉, 100분입니다.","라 볼라 네그라가 더 늦고 상영 시간도 더 깁니다. 개봉일은 2026-09-25로 오크 스트리트의 마지막 날(2026-08-12)보다 늦고, 상영 시간은 159분으로 100분보다 깁니다 [1][2].","[1101383, 1422041]","[""오크 스트리트의 마지막 날"", ""라 볼라 네그라""]","[1101383, 1422041, 1458300]","[""오크 스트리트의 마지막 날"", ""라 볼라 네그라"", ""모스키토 볼: 전장의 마지막 터치다운""]",Faithfulness,0.9658333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.90.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.95, confidence=0.90, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.99 of 1.00, confidence=0.98)
+Score: 0.97 (weighted mean of 3 applicable questions)."
+comparison,영화 비교·여러 정보,"퓨리어스와 클럽 키드의 개봉일, 상영 시간, 평점을 비교해 주세요.","퓨리어스는 2026-06-10 개봉, 114분, 평점 8.186이고 클럽 키드는 2026-11-04 개봉, 122분, 평점 7.9입니다. 퓨리어스가 더 일찍 개봉했고 상영 시간은 짧으며 평점은 높습니다.","퓨리어스는 2026년 6월 10일 개봉, 상영 시간 114분, 평점 8.186(940명 참여)입니다 [3]. 클럽 키드는 2026년 11월 4일 개봉, 상영 시간 122분, 평점 7.9(100명 참여)입니다 [1].","[1280738, 1585239]","[""퓨리어스"", ""클럽 키드""]","[1585239, 1280115, 1280738]","[""클럽 키드"", ""'워리어 키드' - Way of the Warrior Kid"", ""퓨리어스""]",Answer Correctness,0.88,True,"Decided by jev (TypeSafe AI), minimum confidence 0.76.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.88, confidence=0.76)
+Score: 0.88 (weighted mean of 1 applicable question)."
+comparison,영화 비교·여러 정보,"퓨리어스와 클럽 키드의 개봉일, 상영 시간, 평점을 비교해 주세요.","퓨리어스는 2026-06-10 개봉, 114분, 평점 8.186이고 클럽 키드는 2026-11-04 개봉, 122분, 평점 7.9입니다. 퓨리어스가 더 일찍 개봉했고 상영 시간은 짧으며 평점은 높습니다.","퓨리어스는 2026년 6월 10일 개봉, 상영 시간 114분, 평점 8.186(940명 참여)입니다 [3]. 클럽 키드는 2026년 11월 4일 개봉, 상영 시간 122분, 평점 7.9(100명 참여)입니다 [1].","[1280738, 1585239]","[""퓨리어스"", ""클럽 키드""]","[1585239, 1280115, 1280738]","[""클럽 키드"", ""'워리어 키드' - Way of the Warrior Kid"", ""퓨리어스""]",Answer Relevancy,0.8724999999999999,True,"Decided by jev (TypeSafe AI), minimum confidence 0.59.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> likely holds (P(yes)=0.83, confidence=0.66, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=0.86 of 1.00, confidence=0.59)
+Score: 0.87 (weighted mean of 3 applicable questions)."
+comparison,영화 비교·여러 정보,"퓨리어스와 클럽 키드의 개봉일, 상영 시간, 평점을 비교해 주세요.","퓨리어스는 2026-06-10 개봉, 114분, 평점 8.186이고 클럽 키드는 2026-11-04 개봉, 122분, 평점 7.9입니다. 퓨리어스가 더 일찍 개봉했고 상영 시간은 짧으며 평점은 높습니다.","퓨리어스는 2026년 6월 10일 개봉, 상영 시간 114분, 평점 8.186(940명 참여)입니다 [3]. 클럽 키드는 2026년 11월 4일 개봉, 상영 시간 122분, 평점 7.9(100명 참여)입니다 [1].","[1280738, 1585239]","[""퓨리어스"", ""클럽 키드""]","[1585239, 1280115, 1280738]","[""클럽 키드"", ""'워리어 키드' - Way of the Warrior Kid"", ""퓨리어스""]",Context Precision,0.48166666666666663,False,"Decided by jev (TypeSafe AI), minimum confidence 0.42.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> likely fails (P(yes)=0.29, confidence=0.42, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are mixed with irrelevant ones"" (expected level=0.38 of 1.00, confidence=0.85)
+Score: 0.48 (weighted mean of 3 applicable questions)."
+comparison,영화 비교·여러 정보,"퓨리어스와 클럽 키드의 개봉일, 상영 시간, 평점을 비교해 주세요.","퓨리어스는 2026-06-10 개봉, 114분, 평점 8.186이고 클럽 키드는 2026-11-04 개봉, 122분, 평점 7.9입니다. 퓨리어스가 더 일찍 개봉했고 상영 시간은 짧으며 평점은 높습니다.","퓨리어스는 2026년 6월 10일 개봉, 상영 시간 114분, 평점 8.186(940명 참여)입니다 [3]. 클럽 키드는 2026년 11월 4일 개봉, 상영 시간 122분, 평점 7.9(100명 참여)입니다 [1].","[1280738, 1585239]","[""퓨리어스"", ""클럽 키드""]","[1585239, 1280115, 1280738]","[""클럽 키드"", ""'워리어 키드' - Way of the Warrior Kid"", ""퓨리어스""]",Context Recall,0.9466666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.79.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.94, confidence=0.88, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=0.93 of 1.00, confidence=0.79)
+Score: 0.95 (weighted mean of 3 applicable questions)."
+comparison,영화 비교·여러 정보,"퓨리어스와 클럽 키드의 개봉일, 상영 시간, 평점을 비교해 주세요.","퓨리어스는 2026-06-10 개봉, 114분, 평점 8.186이고 클럽 키드는 2026-11-04 개봉, 122분, 평점 7.9입니다. 퓨리어스가 더 일찍 개봉했고 상영 시간은 짧으며 평점은 높습니다.","퓨리어스는 2026년 6월 10일 개봉, 상영 시간 114분, 평점 8.186(940명 참여)입니다 [3]. 클럽 키드는 2026년 11월 4일 개봉, 상영 시간 122분, 평점 7.9(100명 참여)입니다 [1].","[1280738, 1585239]","[""퓨리어스"", ""클럽 키드""]","[1585239, 1280115, 1280738]","[""클럽 키드"", ""'워리어 키드' - Way of the Warrior Kid"", ""퓨리어스""]",Context Relevancy,0.3091666666666667,False,"Decided by jev (TypeSafe AI), minimum confidence 0.20.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> likely fails (P(yes)=0.15, confidence=0.70, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> unclear (P(yes)=0.40, confidence=0.20)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Most of it"", leaning ""Less than half"" (expected level=0.54 of 1.00, confidence=0.55)
+Score: 0.31 (weighted mean of 3 applicable questions)."
+comparison,영화 비교·여러 정보,"퓨리어스와 클럽 키드의 개봉일, 상영 시간, 평점을 비교해 주세요.","퓨리어스는 2026-06-10 개봉, 114분, 평점 8.186이고 클럽 키드는 2026-11-04 개봉, 122분, 평점 7.9입니다. 퓨리어스가 더 일찍 개봉했고 상영 시간은 짧으며 평점은 높습니다.","퓨리어스는 2026년 6월 10일 개봉, 상영 시간 114분, 평점 8.186(940명 참여)입니다 [3]. 클럽 키드는 2026년 11월 4일 개봉, 상영 시간 122분, 평점 7.9(100명 참여)입니다 [1].","[1280738, 1585239]","[""퓨리어스"", ""클럽 키드""]","[1585239, 1280115, 1280738]","[""클럽 키드"", ""'워리어 키드' - Way of the Warrior Kid"", ""퓨리어스""]",Faithfulness,0.9541666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.87.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.95, confidence=0.90, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.96, confidence=0.92)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.96 of 1.00, confidence=0.87)
+Score: 0.95 (weighted mean of 3 applicable questions)."
+comparison,영화 비교·여러 정보,고질라 마이너스 제로와 완벽한 초대의 상영 시간과 장르는 각각 무엇인가요?,"고질라 마이너스 제로는 135분이며 SF·공포·액션 장르이고, 완벽한 초대는 108분이며 코미디·드라마·로맨스 장르입니다.","고질라 마이너스 제로의 장르는 SF, 공포, 액션이고 상영 시간은 135분입니다 [1]. 완벽한 초대의 장르는 코미디, 드라마, 로맨스이고 상영 시간은 108분입니다 [2].","[1381071, 950028]","[""고질라 마이너스 제로"", ""완벽한 초대""]","[1381071, 950028, 1315772]","[""고질라 마이너스 제로"", ""완벽한 초대"", ""미니언즈 & 몬스터즈""]",Answer Correctness,0.96,True,"Decided by jev (TypeSafe AI), minimum confidence 0.92.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly holds (P(yes)=0.96, confidence=0.92)
+Score: 0.96 (weighted mean of 1 applicable question)."
+comparison,영화 비교·여러 정보,고질라 마이너스 제로와 완벽한 초대의 상영 시간과 장르는 각각 무엇인가요?,"고질라 마이너스 제로는 135분이며 SF·공포·액션 장르이고, 완벽한 초대는 108분이며 코미디·드라마·로맨스 장르입니다.","고질라 마이너스 제로의 장르는 SF, 공포, 액션이고 상영 시간은 135분입니다 [1]. 완벽한 초대의 장르는 코미디, 드라마, 로맨스이고 상영 시간은 108분입니다 [2].","[1381071, 950028]","[""고질라 마이너스 제로"", ""완벽한 초대""]","[1381071, 950028, 1315772]","[""고질라 마이너스 제로"", ""완벽한 초대"", ""미니언즈 & 몬스터즈""]",Answer Relevancy,0.9691666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.90.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> clearly holds (P(yes)=0.95, confidence=0.90, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> clearly holds (P(yes)=0.98, confidence=0.96)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=1.00)
+Score: 0.97 (weighted mean of 3 applicable questions)."
+comparison,영화 비교·여러 정보,고질라 마이너스 제로와 완벽한 초대의 상영 시간과 장르는 각각 무엇인가요?,"고질라 마이너스 제로는 135분이며 SF·공포·액션 장르이고, 완벽한 초대는 108분이며 코미디·드라마·로맨스 장르입니다.","고질라 마이너스 제로의 장르는 SF, 공포, 액션이고 상영 시간은 135분입니다 [1]. 완벽한 초대의 장르는 코미디, 드라마, 로맨스이고 상영 시간은 108분입니다 [2].","[1381071, 950028]","[""고질라 마이너스 제로"", ""완벽한 초대""]","[1381071, 950028, 1315772]","[""고질라 마이너스 제로"", ""완벽한 초대"", ""미니언즈 & 몬스터즈""]",Context Precision,0.9358333333333333,True,"Decided by jev (TypeSafe AI), minimum confidence 0.61.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> clearly holds (P(yes)=0.95, confidence=0.90, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are all first"" (expected level=0.87 of 1.00, confidence=0.61)
+Score: 0.94 (weighted mean of 3 applicable questions)."
+comparison,영화 비교·여러 정보,고질라 마이너스 제로와 완벽한 초대의 상영 시간과 장르는 각각 무엇인가요?,"고질라 마이너스 제로는 135분이며 SF·공포·액션 장르이고, 완벽한 초대는 108분이며 코미디·드라마·로맨스 장르입니다.","고질라 마이너스 제로의 장르는 SF, 공포, 액션이고 상영 시간은 135분입니다 [1]. 완벽한 초대의 장르는 코미디, 드라마, 로맨스이고 상영 시간은 108분입니다 [2].","[1381071, 950028]","[""고질라 마이너스 제로"", ""완벽한 초대""]","[1381071, 950028, 1315772]","[""고질라 마이너스 제로"", ""완벽한 초대"", ""미니언즈 & 몬스터즈""]",Context Recall,0.9866666666666667,True,"Decided by jev (TypeSafe AI), minimum confidence 0.96.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly holds (P(yes)=0.98, confidence=0.96, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly holds (P(yes)=0.99, confidence=0.98)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""All of it"" (expected level=1.00 of 1.00, confidence=1.00)
+Score: 0.99 (weighted mean of 3 applicable questions)."
+comparison,영화 비교·여러 정보,고질라 마이너스 제로와 완벽한 초대의 상영 시간과 장르는 각각 무엇인가요?,"고질라 마이너스 제로는 135분이며 SF·공포·액션 장르이고, 완벽한 초대는 108분이며 코미디·드라마·로맨스 장르입니다.","고질라 마이너스 제로의 장르는 SF, 공포, 액션이고 상영 시간은 135분입니다 [1]. 완벽한 초대의 장르는 코미디, 드라마, 로맨스이고 상영 시간은 108분입니다 [2].","[1381071, 950028]","[""고질라 마이너스 제로"", ""완벽한 초대""]","[1381071, 950028, 1315772]","[""고질라 마이너스 제로"", ""완벽한 초대"", ""미니언즈 & 몬스터즈""]",Context Relevancy,0.33999999999999997,False,"Decided by jev (TypeSafe AI), minimum confidence 0.14.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> likely fails (P(yes)=0.21, confidence=0.58, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> unclear (P(yes)=0.43, confidence=0.14)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"", leaning ""Most of it"" (expected level=0.51 of 1.00, confidence=0.48)
+Score: 0.34 (weighted mean of 3 applicable questions)."
+comparison,영화 비교·여러 정보,고질라 마이너스 제로와 완벽한 초대의 상영 시간과 장르는 각각 무엇인가요?,"고질라 마이너스 제로는 135분이며 SF·공포·액션 장르이고, 완벽한 초대는 108분이며 코미디·드라마·로맨스 장르입니다.","고질라 마이너스 제로의 장르는 SF, 공포, 액션이고 상영 시간은 135분입니다 [1]. 완벽한 초대의 장르는 코미디, 드라마, 로맨스이고 상영 시간은 108분입니다 [2].","[1381071, 950028]","[""고질라 마이너스 제로"", ""완벽한 초대""]","[1381071, 950028, 1315772]","[""고질라 마이너스 제로"", ""완벽한 초대"", ""미니언즈 & 몬스터즈""]",Faithfulness,0.9691666666666666,True,"Decided by jev (TypeSafe AI), minimum confidence 0.92.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> clearly holds (P(yes)=0.96, confidence=0.92, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.97, confidence=0.94)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.99 of 1.00, confidence=0.97)
+Score: 0.97 (weighted mean of 3 applicable questions)."
+comparison,영화 비교·여러 정보,브리더와 위커의 상영 시간은 각각 얼마이며 어느 영화가 더 긴가요?,"브리더는 97분, 위커는 105분입니다. 위커가 8분 더 깁니다.",검색된 영화 정보만으로는 답변할 수 없습니다.,"[1496696, 1195803]","[""브리더"", ""위커""]","[1195803, 1551025, 1377237]","[""위커"", ""스타의 보디가드"", ""러너""]",Answer Correctness,0.04,False,"Decided by jev (TypeSafe AI), minimum confidence 0.92.
+1. actual_output 은 expected_output 과 같은 사실을 말한다. -> clearly fails (P(yes)=0.04, confidence=0.92)
+Score: 0.04 (weighted mean of 1 applicable question)."
+comparison,영화 비교·여러 정보,브리더와 위커의 상영 시간은 각각 얼마이며 어느 영화가 더 긴가요?,"브리더는 97분, 위커는 105분입니다. 위커가 8분 더 깁니다.",검색된 영화 정보만으로는 답변할 수 없습니다.,"[1496696, 1195803]","[""브리더"", ""위커""]","[1195803, 1551025, 1377237]","[""위커"", ""스타의 보디가드"", ""러너""]",Answer Relevancy,0.5058333333333334,True,"Decided by jev (TypeSafe AI), minimum confidence 0.00.
+1. Every statement in `actual_output` is relevant to addressing `input`. -> unclear (P(yes)=0.57, confidence=0.14, weight=2)
+2. `actual_output` directly addresses what `input` asks for, rather than a different or broader topic. -> unclear (P(yes)=0.36, confidence=0.28)
+3. How much of `actual_output` is relevant to addressing `input`? -> ""All of it"", leaning ""Less than half"" (expected level=0.52 of 1.00, confidence=0.00)
+Score: 0.51 (weighted mean of 3 applicable questions)."
+comparison,영화 비교·여러 정보,브리더와 위커의 상영 시간은 각각 얼마이며 어느 영화가 더 긴가요?,"브리더는 97분, 위커는 105분입니다. 위커가 8분 더 깁니다.",검색된 영화 정보만으로는 답변할 수 없습니다.,"[1496696, 1195803]","[""브리더"", ""위커""]","[1195803, 1551025, 1377237]","[""위커"", ""스타의 보디가드"", ""러너""]",Context Precision,0.4916666666666667,False,"Decided by jev (TypeSafe AI), minimum confidence 0.32.
+1. In `retrieval_context`, every document useful for arriving at `expected_output` for `input` is listed before every document that is not useful. -> likely fails (P(yes)=0.28, confidence=0.44, weight=2)
+2. The first document in `retrieval_context` is useful for arriving at `expected_output` for `input`. -> clearly holds (P(yes)=0.88, confidence=0.76)
+3. How well are the documents in `retrieval_context` ordered, with the ones useful for arriving at `expected_output` for `input` first? -> ""Useful documents are mixed with irrelevant ones"" (expected level=0.53 of 1.00, confidence=0.32)
+Score: 0.49 (weighted mean of 3 applicable questions)."
+comparison,영화 비교·여러 정보,브리더와 위커의 상영 시간은 각각 얼마이며 어느 영화가 더 긴가요?,"브리더는 97분, 위커는 105분입니다. 위커가 8분 더 깁니다.",검색된 영화 정보만으로는 답변할 수 없습니다.,"[1496696, 1195803]","[""브리더"", ""위커""]","[1195803, 1551025, 1377237]","[""위커"", ""스타의 보디가드"", ""러너""]",Context Recall,0.12583333333333335,False,"Decided by jev (TypeSafe AI), minimum confidence 0.85.
+1. Every sentence in `expected_output` can be attributed to the facts in `retrieval_context`. -> clearly fails (P(yes)=0.03, confidence=0.94, weight=2)
+2. `retrieval_context` contains the key facts needed to write `expected_output`. -> clearly fails (P(yes)=0.07, confidence=0.86)
+3. How much of `expected_output` can be attributed to the facts in `retrieval_context`? -> ""Less than half"" (expected level=0.37 of 1.00, confidence=0.85)
+Score: 0.13 (weighted mean of 3 applicable questions)."
+comparison,영화 비교·여러 정보,브리더와 위커의 상영 시간은 각각 얼마이며 어느 영화가 더 긴가요?,"브리더는 97분, 위커는 105분입니다. 위커가 8분 더 깁니다.",검색된 영화 정보만으로는 답변할 수 없습니다.,"[1496696, 1195803]","[""브리더"", ""위커""]","[1195803, 1551025, 1377237]","[""위커"", ""스타의 보디가드"", ""러너""]",Context Relevancy,0.19083333333333333,False,"Decided by jev (TypeSafe AI), minimum confidence 0.52.
+1. Every statement in `retrieval_context` is relevant to addressing `input`. -> clearly fails (P(yes)=0.08, confidence=0.84, weight=2)
+2. Every node in `retrieval_context` contains at least one statement relevant to addressing `input`. -> likely fails (P(yes)=0.24, confidence=0.52)
+3. How much of `retrieval_context` is relevant to addressing `input`? -> ""Less than half"" (expected level=0.36 of 1.00, confidence=0.89)
+Score: 0.19 (weighted mean of 3 applicable questions)."
+comparison,영화 비교·여러 정보,브리더와 위커의 상영 시간은 각각 얼마이며 어느 영화가 더 긴가요?,"브리더는 97분, 위커는 105분입니다. 위커가 8분 더 깁니다.",검색된 영화 정보만으로는 답변할 수 없습니다.,"[1496696, 1195803]","[""브리더"", ""위커""]","[1195803, 1551025, 1377237]","[""위커"", ""스타의 보디가드"", ""러너""]",Faithfulness,0.8433333333333334,True,"Decided by jev (TypeSafe AI), minimum confidence 0.58.
+1. Every factual claim in `actual_output` is supported by the facts in `retrieval_context`. -> likely holds (P(yes)=0.79, confidence=0.58, weight=2)
+2. No claim in `actual_output` contradicts the facts in `retrieval_context`. -> clearly holds (P(yes)=0.85, confidence=0.70)
+3. How much of `actual_output` is grounded in the facts in `retrieval_context`? -> ""Fully grounded"" (expected level=0.94 of 1.00, confidence=0.83)
+Score: 0.84 (weighted mean of 3 applicable questions)."
